@@ -2,6 +2,8 @@
     --bg: #ffffff;
     --surface: #f5f5f5;
     --surface-hover: #ededed;
+    --sidebar-bg: #f5f5f5;
+    --tree-active-bg: #e8e8e8;
     --text: #242424;
     --text-secondary: #616161;
     --border: #e0e0e0;
@@ -19,6 +21,8 @@
         --bg: #111111;
         --surface: #1b1b1b;
         --surface-hover: #252525;
+        --sidebar-bg: #292929;
+        --tree-active-bg: #383838;
         --text: #f5f5f5;
         --text-secondary: #c8c8c8;
         --border: #3d3d3d;
@@ -170,8 +174,12 @@ h3 {
 }
 
 .sidebar {
+    align-self: stretch;
+    min-height: calc(100vh - var(--header-height) - 48px);
+    margin: -24px 0 -24px -24px;
     border-right: 1px solid var(--border);
-    padding-right: 18px;
+    background: var(--sidebar-bg);
+    padding: 24px 18px 24px 34px;
 }
 
 .sidebar details {
@@ -190,8 +198,7 @@ h3 {
 }
 
 .sidebar details[open] summary {
-    border-left-color: var(--link);
-    background: var(--surface);
+    border-left-color: transparent;
 }
 
 .sidebar details ul {
@@ -205,18 +212,23 @@ h3 {
 }
 
 .sidebar details li a[aria-current="page"] {
-    border-left: 3px solid var(--link);
-    background: var(--surface);
+    border-left-color: transparent;
+    background: var(--tree-active-bg);
     font-weight: 650;
 }
 
 .toc a.active,
-.toc a[aria-current="location"],
+.toc a[aria-current="location"] {
+    border-left: 3px solid var(--link);
+    background: transparent;
+    color: var(--text);
+    font-weight: 650;
+}
+
 .toc-mobile a.active,
 .toc-mobile a[aria-current="location"] {
     border-left-color: var(--link);
     background: var(--surface);
-    color: var(--text);
     font-weight: 650;
 }
 
@@ -250,11 +262,15 @@ h3 {
 }
 
 .sidebar a:hover,
-.sidebar a[aria-current="page"],
 .toc a:hover {
     border-left-color: var(--link);
     background: var(--surface);
     text-decoration: none;
+}
+
+.sidebar a[aria-current="page"]:hover {
+    border-left-color: transparent;
+    background: var(--tree-active-bg);
 }
 
 .article-content {
@@ -451,7 +467,15 @@ h3 {
     .docs-layout.reflections-layout {
         grid-template-columns: 1fr;
     }
-    .docs-layout > .sidebar { display: none; }
+    .docs-layout > .sidebar {
+        position: static;
+        display: block;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        border: 1px solid var(--border);
+        padding: 16px;
+    }
     .article-nav {
         grid-template-columns: 1fr;
     }
