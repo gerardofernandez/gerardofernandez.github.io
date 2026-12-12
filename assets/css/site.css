@@ -66,8 +66,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header {
     position: relative;
     min-height: var(--header-height);
-    display: grid;
-    grid-template-columns: 44px auto minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
     gap: 12px;
     padding: 6px 28px;
@@ -76,24 +75,26 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .brand {
     display: inline-flex;
-    grid-column: 2;
     align-items: center;
     color: var(--text);
     font-weight: 650;
     white-space: nowrap;
     text-decoration: none;
 }
-.brand-name-desktop { display: inline; font-size: 17px; }
-.brand-name-mobile { display: none; font-size: 16px; }
+.brand-name { font-size: 17px; }
 .profile-avatar {
-    grid-column: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: 44px;
     height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
     border: 1px solid var(--border);
     object-fit: cover;
 }
 .account-link {
-    grid-column: 4;
+    margin-left: auto;
     color: var(--link);
     font-size: 14px;
     font-weight: 600;
@@ -490,13 +491,11 @@ p { max-width: 76ch; }
 @media (max-width: 760px) {
     body { font-size: 16px; }
     .site-header {
-        grid-template-columns: 36px auto minmax(0, 1fr) auto;
         gap: 8px;
         padding: 6px 12px;
     }
     .drawer-toggle {
-        display: grid;
-        grid-column: 1;
+        display: inline-grid;
         width: 36px;
         height: 36px;
         place-items: center;
@@ -505,19 +504,10 @@ p { max-width: 76ch; }
         color: var(--text);
         cursor: pointer;
     }
-    .brand { grid-column: 2; }
-    .brand-name-desktop { display: none; }
-    .brand-name-mobile { display: inline; }
     .profile-avatar {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        grid-column: auto;
         width: 38px;
         height: 38px;
-        transform: translate(-50%, -50%);
     }
-    .account-link { grid-column: 4; }
     .menu-icon, .menu-icon::before, .menu-icon::after {
         width: 18px;
         height: 2px;
