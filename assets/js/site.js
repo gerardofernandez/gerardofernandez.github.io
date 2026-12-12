@@ -190,7 +190,7 @@
         var sections = Array.prototype.slice.call(document.querySelectorAll(".article-content section[id]"));
         if (!sections.length) return;
 
-        var marker = Math.max(100, Math.min(420, window.innerHeight * 0.65));
+        var marker = Math.max(100, Math.min(360, window.innerHeight * 0.5));
         var active = sections[0].id;
         sections.forEach(function (section) {
             if (typeof section.getBoundingClientRect === "function" &&

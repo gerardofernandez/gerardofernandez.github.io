@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<!-- saved from url=(0034)https://learn.microsoft.com/es-es/ -->
+<html class="layout layout-single welcome default-focus theme-dark" lang="es-es" dir="ltr" data-authenticated="false" data-auth-status-determined="true" data-target="docs" x-ms-format-detection="none" data-layout-restored="true" style="--window-inner-height: 596px !important; --atlas-header-height: 124px !important; --atlas-footer-height: 153px !important; --atlas-header-visible-height: 0px !important; --atlas-footer-visible-height: 0px !important;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+			<title>Microsoft Learn: Cree con respuestas al alcance de la mano</title>
+			
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			<meta name="color-scheme" content="light dark">
+
+			<meta name="description" content="Encuentre documentación oficial, conocimientos prácticos y orientación de expertos para desarrolladores que trabajan y solucionan problemas en productos de Microsoft.">
+			 
+
+			<!-- Non-customizable open graph and sharing-related metadata -->
+			<meta name="twitter:card" content="summary_large_image">
+			<meta name="twitter:site" content="@MicrosoftLearn">
+			<meta property="og:type" content="website">
+			<meta property="og:image:alt" content="Microsoft Learn">
+			<meta property="og:image" content="https://learn.microsoft.com/en-us/media/open-graph-image.png">
+			<!-- Page specific open graph and sharing-related metadata -->
+			<meta property="og:title" content="Microsoft Learn: Cree con respuestas al alcance de la mano">
+			
+			<meta property="og:description" content="Encuentre documentación oficial, conocimientos prácticos y orientación de expertos para desarrolladores que trabajan y solucionan problemas en productos de Microsoft.">
+			<meta name="platform_id" content="921fc462-a2ae-c9d6-f17d-ebcb806eacac"> 
+			<meta name="locale" content="es-es">
+			 
+			
+
+			<meta name="page_type" content="Docs">
+
+			<!--page specific meta tags-->
+			
+
+			<!-- custom meta tags -->
+			 
+
+			<!-- Apply persisted/system theme before first paint to prevent wrong-theme flash when scripts are deferred. -->
+			<script async="" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/clarity.js.descargar"></script><script async="" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/zn0zy2uqyg"></script><script id="theme-preference">
+				(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var theme = /^(light|dark|high-contrast)$/.test(stored)
+					? stored
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.classList.add('theme-' + theme);
+			} catch (e) {}
+		})();;
+			</script>
+
+			<script id="atlas-layout-preferences">
+				(function () {
+			try {
+				var state = JSON.parse(localStorage.getItem('atlas-layout-preferences') || '{}');
+				var view = state["Welcome"] || {};
+				var excludesKey = "";
+				var blocked = {};
+				if (excludesKey) {
+					var exclusions = JSON.parse(localStorage.getItem('atlas-layout-exclusions') || '{}');
+					if (Object.prototype.hasOwnProperty.call(exclusions, excludesKey)) {
+						var scoped = exclusions[excludesKey];
+						if (scoped) {
+							if (typeof scoped === 'object') blocked = scoped;
+						}
+					}
+				}
+				var html = document.documentElement;
+				for (var c in view) {
+					if (Object.prototype.hasOwnProperty.call(blocked, c)) continue;
+					if (view[c]) html.classList.add(c);
+					else html.classList.remove(c);
+				}
+			} catch (e) {}
+		})();;
+			</script>
+
+			<!-- assets and js globals -->
+			
+			<link rel="stylesheet" href="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/site.css">
+			
+			<script src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/wcp-consent.js.descargar"></script>
+			<!-- Keep this URL in sync with oneDSScriptSelector in instrumentation/one-ds.ts. -->
+			<script async="" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/ms.jsll-4.min.js.descargar"></script>
+
+			<!-- msdocs global object -->
+			<script id="msdocs-script">
+		var msDocs = {
+  "environment": {
+    "accessLevel": "online",
+    "azurePortalHostname": "portal.azure.com",
+    "reviewFeatures": false,
+    "supportLevel": "production",
+    "systemContent": true,
+    "siteName": "learn",
+    "legacyHosting": false
+  },
+  "data": {
+    "contentLocale": "es-es",
+    "contentDir": "ltr",
+    "userLocale": "es-es",
+    "userDir": "ltr",
+    "pageTemplate": "Welcome",
+    "layoutStateStorageKey": "Welcome",
+    "brand": "",
+    "context": {},
+    "standardFeedback": false,
+    "showFeedbackReport": false,
+    "feedbackHelpLinkType": "",
+    "feedbackHelpLinkUrl": "",
+    "feedbackSystem": "",
+    "feedbackGitHubRepo": "",
+    "feedbackProductUrl": "",
+    "extendBreadcrumb": false,
+    "isEditDisplayable": false,
+    "isPrivateUnauthorized": false,
+    "hideViewSource": false,
+    "isPermissioned": false,
+    "hasRecommendations": false
+  },
+  "functions": {}
+};;
+	</script>
+
+			<!-- base scripts, msdocs global should be before this -->
+			<script src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/index-docs.js.descargar" async=""></script>
+			
+
+			<!-- json-ld -->
+			
+		<style></style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://learn.microsoft.com/es-es/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://learn.microsoft.com/es-es/search/?terms={search_term_string}&source=sitelinks_searchbox"},"query-input":"required name=search_term_string"}}</script><script id="clarity-script" type="text/javascript">
+	(function (c, l, a, r, i, t, y) {
+		c[a] =
+			c[a] ||
+			function () {
+				(c[a].q = c[a].q || []).push(arguments);
+			};
+		t = l.createElement(r);
+		t.async = 1;
+		t.src = 'https://www.clarity.ms/tag/' + i;
+		y = l.getElementsByTagName(r)[0];
+		y.parentNode.insertBefore(t, y);
+	})(window, document, 'clarity', 'script', "zn0zy2uqyg");
+</script></head>
+	
+			<body id="body" data-bi-name="body" class="layout-body " lang="es-es" dir="ltr">
+				<header class="layout-body-header background-color-body-medium">
+		<div class="header-holder has-default-focus">
+			
+		<a href="https://learn.microsoft.com/es-es/#main" style="z-index: 1070" class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body">
+			Ir al contenido principal
+		</a>
+	
+
+			<div hidden="" id="cookie-consent-holder" data-test-id="cookie-consent-container"></div><div id="banner-holder" class="has-default-focus has-overflow-hidden display-none-visual-diff"><!----><section data-dismissable="disappearing" class="banner border-bottom padding-inline-none" id="20261209-beyond-ignite-live-banner" data-bi-name="20261209-beyond-ignite-live-event"><div class="banner-content uhf-container display-flex align-items-center font-size-sm"><span class="flex-grow-1"><!----><span class="margin-right-xs"><!---->Descubra qué anuncios son relevantes para su rol después de Ignite. Obtenga información sobre cómo aplicarlos con nuevo contenido de aptitudes.<!----></span><a class="font-weight-semibold" data-bi-name="CTA" id="20261209-beyond-ignite-live-banner-banner-anchor" href="https://aka.ms/BeyondMicrosoftIgnite-MSLearn"><span><!---->Obtenga información sobre lo siguiente después de Microsoft Ignite<!----></span><span class="icon" aria-hidden="true"><span class="docon docon-chevron-right-light"></span></span></a><!----></span><button type="button" class="delete delete-lg margin-left-xs" data-dismiss="" data-bi-name="close"><span class="visually-hidden"><!---->Descartar alerta<!----></span></button></div></section><!----></div>
+			<!-- Unsupported browser warning -->
+			<div id="unsupported-browser" style="background-color: white; color: black; padding: 16px; border-bottom: 1px solid grey;" hidden="">
+				<div style="max-width: 800px; margin: 0 auto;">
+					<p style="font-size: 24px">Este explorador ya no se admite.</p>
+					<p style="font-size: 16px; margin-top: 16px;">
+						Actualice a Microsoft Edge para aprovechar las características y actualizaciones de seguridad más recientes, y disponer de soporte técnico.
+					</p>
+					<div style="margin-top: 12px;">
+						<a href="https://go.microsoft.com/fwlink/p/?LinkID=2092881" style="background-color: #0078d4; border: 1px solid #0078d4; color: white; padding: 6px 12px; border-radius: 2px; display: inline-block;">
+							Descargar Microsoft Edge
+						</a>
+						<a href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge" style="background-color: white; padding: 6px 12px; border: 1px solid #505050; color: #171717; border-radius: 2px; display: inline-block;">
+							Más información sobre Internet Explorer y Microsoft Edge
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- site header -->
+			<div id="ms--site-header" data-test-id="site-header-wrapper" itemscope="itemscope" itemtype="http://schema.org/Organization">
+				<div id="ms--mobile-nav" class="site-header display-none-tablet padding-inline-none gap-none" data-bi-name="mobile-header" data-test-id="mobile-header"><!----><div id="ms--site-header-hamburger" data-test-id="site-header-hamburger"><button type="button" class="button button-clear inner-focus" data-test-id="mobile-nav-open-button" data-bi-name="mobile-nav-open-button" title="Navegación global" aria-label="Navegación global"><span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span></button></div><a class="site-header-brand" itemprop="url" href="https://learn.microsoft.com/es-es/" data-bi-name="site-header-brand-learn-mobile" data-test-id="site-header-brand-mobile"><span><!---->Learn<!----></span></a><!----><a href="https://www.microsoft.com/" aria-label="Microsoft" itemprop="url" data-bi-name="site-header-microsoft-logo-mobile" data-test-id="site-header-microsoft-logo-mobile" class="site-header-logo site-header-logo-centered"><!----><svg aria-hidden="true" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" itemprop="logo" itemscope="itemscope"><path d="M11.5216 0.5H0V11.9067H11.5216V0.5Z" fill="#f25022"></path><path d="M24.2418 0.5H12.7202V11.9067H24.2418V0.5Z" fill="#7fba00"></path><path d="M11.5216 13.0933H0V24.5H11.5216V13.0933Z" fill="#00a4ef"></path><path d="M24.2418 13.0933H12.7202V24.5H24.2418V13.0933Z" fill="#ffb900"></path></svg><!----></a><!----><search-expander data-test-id="site-header-search-mobile" class="display-flex flex-grow-1 justify-content-flex-end"><div hidden="" id="ms--site-header-search-mobile" class="display-flex align-items-center gap-xxs width-full padding-left-xxs"><!----><form class="flex-grow-1" method="GET" role="search" id="ms--site-header-search-form-mobile" data-bi-name="site-header-search-form-mobile" name="site-header-search-form-mobile" aria-label="Buscar" action="https://learn.microsoft.com/es-es/search/"><!----><div class="autocomplete display-block" data-bi-name="autocomplete"><!----><div class="field-body control "><input role="combobox" maxlength="100" aria-autocomplete="list" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" id="site-header-search-autocomplete-input-mobile" data-test-id="site-header-search-autocomplete-input-mobile" class="autocomplete-input input   width-full" type="search" name="terms" aria-expanded="false" aria-owns="ax-2-listbox" aria-controls="ax-2-listbox" aria-activedescendant="" aria-label="Buscar" aria-describedby="ms--site-header-search-autocomplete-input-mobile-description" placeholder="Buscar" data-bi-name="site-header-search-autocomplete-input-mobile" pattern=".*"> <span hidden="" id="ms--site-header-search-autocomplete-input-mobile-description"><!---->Las sugerencias se filtrarán a medida que escriba<!----></span></div><ul role="listbox" id="ax-2-listbox" data-test-id="site-header-search-autocomplete-input-mobile-listbox" class="autocomplete-suggestions is-vertically-scrollable padding-xxs " aria-label="Sugerencias" hidden=""><!----> <!----></ul><!----></div><button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true"></button><input name="category" hidden="" value=""> <!----></form><button data-search-expander-trigger-close="" type="button" class="button button-clear inner-focus" aria-controls="ms--site-header-search-mobile" aria-label="Cerrar búsqueda" data-bi-name="site-header-search-close-mobile" data-test-id="site-header-search-close-mobile"><span class="icon" aria-hidden="true"><span class="docon docon-navigate-close"></span></span></button></div><button data-search-expander-trigger-open="" type="button" class="button button-clear inner-focus" aria-controls="ms--site-header-search-mobile" aria-label="Abrir búsqueda" data-bi-name="site-header-search-open-mobile" data-test-id="site-header-search-open-mobile"><span class="icon" aria-hidden="true"><span class="docon docon-search"></span></span></button></search-expander><!----><!----><a href="https://learn.microsoft.com/es-es/#" data-bi-name="site-header-sign-in-mobile" data-test-id="site-header-sign-in-mobile" class="link-button font-size-sm flex-shrink-0 docs-sign-in auth-status-determined not-authenticated margin-right-xs margin-left-xxs"><!---->Iniciar sesión<!----></a> <details data-bi-name="site-header-user-mobile" class="popover popover-right auth-status-determined authenticated margin-right-xs margin-left-xxs"><summary data-bi-name="site-header-user-avatar" aria-label="Su cuenta" data-test-id="site-header-user-mobile"><div class="persona persona-sm"><figure class="persona-avatar"><img alt="" data-profile-property="avatarThumbnailUrl"></figure></div></summary><div class="popover-content width-auto" data-bi-name="site-header-user-menu"><div class="persona persona-sm"><figure class="persona-avatar"><img alt="" data-profile-property="avatarUrl" aria-labelledby="ms--user-display-name-mobile"></figure><div class="persona-details" data-test-id="persona-detail-mobile"><p class="persona-name" data-profile-property="displayName" id="ms--user-display-name-mobile"></p><p data-profile-property="upn"></p></div></div><ul class="padding-block-xs"><li class="padding-bottom-xs"><a data-profile-property="profileUrl" class="font-size-sm" data-bi-name="site-header-user-profile" href="https://learn.microsoft.com/es-es/users/me/activity/"><!---->Perfil<!----></a></li><li class="padding-bottom-xs"><a class="font-size-sm" data-bi-name="site-header-user-analytics" href="https://learn.microsoft.com/es-es/users/me/analytics/"><!---->Análisis<!----></a></li><li><a data-profile-property="settingsUrl" class="font-size-sm" data-bi-name="site-header-user-settings" href="https://learn.microsoft.com/es-es/users/me/settings/"><!---->Configuración<!----></a></li></ul><div class="border-top padding-top-xs"><a class="docs-sign-out font-size-sm" href="https://learn.microsoft.com/es-es/#" data-bi-name="site-header-sign-out-mobile" data-test-id="site-header-user-sign-out-mobile"><!---->Cerrar sesión<!----></a></div></div></details><!----> <!----></div>
+				<div id="ms--primary-nav" class="site-header display-none display-flex-tablet" data-bi-name="L1-header" data-test-id="primary-header"><!----><!----><a href="https://www.microsoft.com/" aria-label="Microsoft" itemprop="url" data-bi-name="site-header-microsoft-logo" data-test-id="site-header-microsoft-logo" class="site-header-logo "><!----><svg aria-hidden="true" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" itemprop="logo" itemscope="itemscope"><path d="M11.5216 0.5H0V11.9067H11.5216V0.5Z" fill="#f25022"></path><path d="M24.2418 0.5H12.7202V11.9067H24.2418V0.5Z" fill="#7fba00"></path><path d="M11.5216 13.0933H0V24.5H11.5216V13.0933Z" fill="#00a4ef"></path><path d="M24.2418 13.0933H12.7202V24.5H24.2418V13.0933Z" fill="#ffb900"></path></svg><!----></a><div class="site-header-divider"></div><a class="site-header-brand" itemprop="url" href="https://learn.microsoft.com/es-es/" data-bi-name="site-header-brand-learn" data-test-id="site-header-brand"><span><!---->Learn<!----></span></a><div id="ms--search-expander-wrapper" class="display-flex justify-content-space-between flex-grow-1 align-items-center overflow-x-hidden height-full"><!----><overflow-menu class="align-self-stretch" style="display: block; overflow: hidden; width: 100%;"><nav class="site-header-nav" data-bi-name="primary-nav" data-overflow-menu-container="" aria-label="Operaciones" style="visibility: visible; overflow: hidden;"><button type="button" data-overflow-menu-prev-button="" data-bi-name="site-header-btn-prev" class="button button-clear button-sm inner-focus" hidden="" aria-label="Anterior"><span class="icon" aria-hidden="true"><span class="docon docon-chevron-left-light"></span></span></button><ul class="display-flex gap-xxs-desktop"><!----><!----><li aria-setsize="4" aria-posinset="1"><panel-controller data-bi-name="site-header-btn-1-documentation"><button type="button" aria-expanded="false" class="site-header-button" data-overflow-menu-item="" aria-controls="ms--panel-1" data-test-id="site-header-panel-controller-1" style="white-space: nowrap;"><span><!---->Documentación<!----></span><span class="icon expanded-indicator" aria-hidden="true"><span class="docon docon-chevron-down-light"></span></span></button><div class="site-header-panel" hidden="" id="ms--panel-1" data-bi-name="panel-1-documentation" data-test-id="site-header-panel-1"><!----><div class="site-header-panel-content"><ul class="site-header-panel-links"><!----><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/docs/" data-bi-name="panel-link-1-all-product-documentation"><!---->Toda la documentación del producto<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/azure/?product=popular" data-bi-name="panel-link-2-azure-documentation"><!---->Documentación de Azure<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/dynamics365/" data-bi-name="panel-link-3-dynamics-365-documentation"><!---->Documentación de Dynamics 365<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/copilot/" data-bi-name="panel-link-4-microsoft-copilot-documentation"><!---->Documentación de Microsoft Copilot<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/microsoft-365/" data-bi-name="panel-link-5-microsoft-365-documentation"><!---->Documentación de Microsoft 365<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/windows/" data-bi-name="panel-link-6-windows-documentation"><!---->Documentación de Windows<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/power-platform/" data-bi-name="panel-link-7-power-platform-documentation"><!---->Documentación de Power Platform<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/samples/" data-bi-name="panel-link-8-code-samples"><!---->Ejemplos de código<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/troubleshoot/" data-bi-name="panel-link-9-troubleshooting-documentation"><!---->Documentación de solución de problemas<!----></a></li><!----><!----></ul><!----></div><section class="site-header-panel-featured-content"><!----><!----><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="featured-card-1-msignite"><div class="card-content"><p class="card-supertitle line-clamp-2 line-height-normal"><!---->Regístrese ahora<!----></p><a class="card-title color-text background-color-transparent stretched-link" href="https://ignite.microsoft.com/home?wt.mc_ID=msignite26_gmee_corp_np_oo_MSLearnRegLaunch"><!---->Microsoft Ignite | Del 17 al 20 de noviembre de 2026<!----></a><p class="card-content-description line-clamp-2"><!---->Aprendizaje interactivo, certificaciones y acceso directo a expertos en un solo lugar.<!----></p></div></article><!----><!----></section> <!----></div></panel-controller></li><!----><li aria-setsize="4" aria-posinset="2"><panel-controller data-bi-name="site-header-btn-2-training"><button type="button" aria-expanded="false" class="site-header-button" data-overflow-menu-item="" aria-controls="ms--panel-2" data-test-id="site-header-panel-controller-2" style="white-space: nowrap;"><span><!---->Entrenamiento y laboratorios<!----></span><span class="icon expanded-indicator" aria-hidden="true"><span class="docon docon-chevron-down-light"></span></span></button><div class="site-header-panel" hidden="" id="ms--panel-2" data-bi-name="panel-2-training" data-test-id="site-header-panel-2"><!----><div class="site-header-panel-content"><ul class="site-header-panel-links"><!----><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/" data-bi-name="panel-link-1-training"><!---->Todo el entrenamiento<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/browse/?products=azure" data-bi-name="panel-link-2-azure-training"><!---->Aprendizaje de Azure<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/browse/?products=dynamics-365" data-bi-name="panel-link-3-dynamics-365-training"><!---->Aprendizaje de Dynamics 365<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/browse/?products=ms-copilot" data-bi-name="panel-link-4-microsoft-copilot-training"><!---->Aprendizaje de Microsoft Copilot<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/browse/?products=m365" data-bi-name="panel-link-5-microsoft-365-training"><!---->Formación de Microsoft 365<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/browse/?products=power-platform" data-bi-name="panel-link-6-microsoft-power-platform-training"><!---->Aprendizaje de Microsoft&nbsp;Power&nbsp;Platform<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/labs/" data-bi-name="panel-link-7-labs"><!---->Labs<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/credentials/" data-bi-name="panel-link-8-credentials"><!---->Credenciales<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/training/career-paths/" data-bi-name="panel-link-9-career-paths"><!---->Rutas de carrera<!----></a></li><!----><!----></ul><!----></div><section class="site-header-panel-featured-content"><!----><!----><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="featured-card-1-msignite"><div class="card-content"><p class="card-supertitle line-clamp-2 line-height-normal"><!---->Regístrese ahora<!----></p><a class="card-title color-text background-color-transparent stretched-link" href="https://ignite.microsoft.com/home?wt.mc_ID=msignite26_gmee_corp_np_oo_MSLearnRegLaunch"><!---->Microsoft Ignite | Del 17 al 20 de noviembre de 2026<!----></a><p class="card-content-description line-clamp-2"><!---->Aprendizaje interactivo, certificaciones y acceso directo a expertos en un solo lugar.<!----></p></div></article><!----><!----></section> <!----></div></panel-controller></li><!----><li aria-setsize="4" aria-posinset="3"><panel-controller data-bi-name="site-header-btn-3-qna"><button type="button" aria-expanded="false" class="site-header-button" data-overflow-menu-item="" aria-controls="ms--panel-3" data-test-id="site-header-panel-controller-3" style="white-space: nowrap;"><span><!---->Preguntas y respuestas<!----></span><span class="icon expanded-indicator" aria-hidden="true"><span class="docon docon-chevron-down-light"></span></span></button><div class="site-header-panel" hidden="" id="ms--panel-3" data-bi-name="panel-3-qna" data-test-id="site-header-panel-3"><!----><div class="site-header-panel-content"><ul class="site-header-panel-links"><!----><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/questions/ask/" data-bi-name="panel-link-1-ask-a-question"><!---->Formular una pregunta<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/tags/133/azure/" data-bi-name="panel-link-2-azure-questions"><!---->Preguntas de Azure<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/tags/60/windows/" data-bi-name="panel-link-3-windows-questions"><!---->Preguntas de Windows<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/tags/9/m365/" data-bi-name="panel-link-4-m365-questions"><!---->Preguntas de Microsoft 365<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/tags/131/office-outlook/" data-bi-name="panel-link-5-microsoft-outlook-questions"><!---->Preguntas de Microsoft Outlook<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/tags/108/office-teams/" data-bi-name="panel-link-6-microsoft-teams-questions"><!---->Preguntas de Microsoft Teams<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/tags/" data-bi-name="panel-link-7-popular-tags"><!---->Etiquetas populares<!----></a></li><!----><li><a class="button button-clear button-sm button-block text-align-left font-weight-normal justify-content-flex-start inner-focus border-none background-color-body-accent-onhover" href="https://learn.microsoft.com/es-es/answers/questions/" data-bi-name="panel-link-8-all-questions"><!---->Todas las preguntas<!----></a></li><!----><!----></ul><!----></div><section class="site-header-panel-featured-content"><!----><!----><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="featured-card-1-msignite"><div class="card-content"><p class="card-supertitle line-clamp-2 line-height-normal"><!---->Regístrese ahora<!----></p><a class="card-title color-text background-color-transparent stretched-link" href="https://ignite.microsoft.com/home?wt.mc_ID=msignite26_gmee_corp_np_oo_MSLearnRegLaunch"><!---->Microsoft Ignite | Del 17 al 20 de noviembre de 2026<!----></a><p class="card-content-description line-clamp-2"><!---->Aprendizaje interactivo, certificaciones y acceso directo a expertos en un solo lugar.<!----></p></div></article><!----><!----></section> <!----></div></panel-controller></li><!----><li aria-setsize="4" aria-posinset="4"><panel-controller data-bi-name="site-header-btn-4-topics"><button type="button" aria-expanded="false" class="site-header-button" data-overflow-menu-item="" aria-controls="ms--panel-4" data-test-id="site-header-panel-controller-4" style="white-space: nowrap;"><span><!---->Temas<!----></span><span class="icon expanded-indicator" aria-hidden="true"><span class="docon docon-chevron-down-light"></span></span></button><div class="site-header-panel" hidden="" id="ms--panel-4" data-bi-name="panel-4-topics" data-test-id="site-header-panel-4"><!----><div class="site-header-panel-content"><ul class="site-header-panel-cards"><!----><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-1-agents"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/agents/"><!---->Agents<!----></a><p class="card-content-description line-clamp-2"><!---->Conceptos clave y recursos para la informática agente<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-2-ai"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/ai/"><!---->Inteligencia artificial<!----></a><p class="card-content-description line-clamp-2"><!---->Selección de recursos para adquirir soltura en IA con aplicaciones y servicios<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-3-devops"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/devops/"><!---->DevOps<!----></a><p class="card-content-description line-clamp-2"><!---->Procedimientos de DevOps, control de versiones de Git y métodos agile<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-4-microsoft-learn-for-organizations"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/training/organizations/"><!---->Capacitación para organizaciones<!----></a><p class="card-content-description line-clamp-2"><!---->Ofertas seleccionadas de Microsoft para aumentar las aptitudes técnicas de su equipo<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-5-security"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/security/"><!---->Seguridad<!----></a><p class="card-content-description line-clamp-2"><!---->Instrucciones para ayudarle a abordar los desafíos de seguridad<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-6-startups"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/startups/"><!---->Centro de startups<!----></a><p class="card-content-description line-clamp-2"><!---->Guía técnica para avanzar hacia la preparación empresarial<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-7-assessments"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/assessments/"><!---->Valoraciones<!----></a><p class="card-content-description line-clamp-2"><!---->Guía interactiva con recomendaciones personalizadas<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-8-student-hub"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/training/student-hub/"><!---->Centro de estudiantes<!----></a><p class="card-content-description line-clamp-2"><!---->Aprendizaje autodirigido e interactivo para estudiantes<!----></p></div></article></li><!----><li><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="panel-card-9-educator-center"><div class="card-content"><a class="card-title color-text background-color-transparent stretched-link" href="https://learn.microsoft.com/es-es/training/educator-center/"><!---->Centro de educadores<!----></a><p class="card-content-description line-clamp-2"><!---->Recursos para que los educadores traigan innovación técnica en su aula<!----></p></div></article></li><!----><!----></ul><!----></div><section class="site-header-panel-featured-content"><!----><!----><article class="card position-relative background-color-body-accent-onhover background-color-body-dark box-shadow-none" data-bi-name="featured-card-1-msignite"><div class="card-content"><p class="card-supertitle line-clamp-2 line-height-normal"><!---->Regístrese ahora<!----></p><a class="card-title color-text background-color-transparent stretched-link" href="https://ignite.microsoft.com/home?wt.mc_ID=msignite26_gmee_corp_np_oo_MSLearnRegLaunch"><!---->Microsoft Ignite | Del 17 al 20 de noviembre de 2026<!----></a><p class="card-content-description line-clamp-2"><!---->Aprendizaje interactivo, certificaciones y acceso directo a expertos en un solo lugar.<!----></p></div></article><!----><!----></section> <!----></div></panel-controller></li><!----><!----></ul><button type="button" data-overflow-menu-next-button="" data-bi-name="site-header-btn-next" class="button button-clear button-sm inner-focus margin-left-auto" hidden="" aria-label="Siguientes"><span class="icon" aria-hidden="true"><span class="docon docon-chevron-right-light"></span></span></button></nav></overflow-menu><!----><search-expander data-test-id="site-header-search" class="flex-grow-1 margin-left-xxs"><div hidden="" id="ms--site-header-search" class="display-flex align-items-center gap-xxs "><!----><form class="flex-grow-1" method="GET" role="search" id="ms--site-header-search-form" data-bi-name="site-header-search-form" name="site-header-search-form" aria-label="Buscar" action="https://learn.microsoft.com/es-es/search/"><!----><div class="autocomplete display-block" data-bi-name="autocomplete"><!----><div class="field-body control "><input role="combobox" maxlength="100" aria-autocomplete="list" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" id="site-header-search-autocomplete-input" data-test-id="site-header-search-autocomplete-input" class="autocomplete-input input input-sm  width-full" type="search" name="terms" aria-expanded="false" aria-owns="ax-1-listbox" aria-controls="ax-1-listbox" aria-activedescendant="" aria-label="Buscar" aria-describedby="ms--site-header-search-autocomplete-input-description" placeholder="Buscar" data-bi-name="site-header-search-autocomplete-input" pattern=".*"> <span hidden="" id="ms--site-header-search-autocomplete-input-description"><!---->Las sugerencias se filtrarán a medida que escriba<!----></span></div><ul role="listbox" id="ax-1-listbox" data-test-id="site-header-search-autocomplete-input-listbox" class="autocomplete-suggestions is-vertically-scrollable padding-xxs " aria-label="Sugerencias" hidden=""><!----> <!----></ul><!----></div><button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true"></button><input name="category" hidden="" value=""> <!----></form><button data-search-expander-trigger-close="" type="button" class="button button-clear inner-focus" aria-controls="ms--site-header-search" aria-label="Cerrar búsqueda" data-bi-name="site-header-search-close" data-test-id="site-header-search-close"><span class="icon" aria-hidden="true"><span class="docon docon-navigate-close"></span></span></button></div><button data-search-expander-trigger-open="" type="button" class="button button-clear inner-focus" aria-controls="ms--site-header-search" aria-label="Abrir búsqueda" data-bi-name="site-header-search-open" data-test-id="site-header-search-open"><span class="icon" aria-hidden="true"><span class="docon docon-search"></span></span></button></search-expander><!----></div><!----><a href="https://learn.microsoft.com/es-es/#" data-bi-name="site-header-sign-in" data-test-id="site-header-sign-in" class="link-button font-size-sm flex-shrink-0 docs-sign-in auth-status-determined not-authenticated "><!---->Iniciar sesión<!----></a> <details data-bi-name="site-header-user" class="popover popover-right auth-status-determined authenticated "><summary data-bi-name="site-header-user-avatar" aria-label="Su cuenta" data-test-id="site-header-user"><div class="persona "><figure class="persona-avatar"><img alt="" data-profile-property="avatarThumbnailUrl"></figure></div></summary><div class="popover-content width-auto" data-bi-name="site-header-user-menu"><div class="persona "><figure class="persona-avatar"><img alt="" data-profile-property="avatarUrl" aria-labelledby="ms--user-display-name"></figure><div class="persona-details" data-test-id="persona-detail"><p class="persona-name" data-profile-property="displayName" id="ms--user-display-name"></p><p data-profile-property="upn"></p></div></div><ul class="padding-block-xs"><li class="padding-bottom-xs"><a data-profile-property="profileUrl" class="font-size-sm" data-bi-name="site-header-user-profile" href="https://learn.microsoft.com/es-es/users/me/activity/"><!---->Perfil<!----></a></li><li class="padding-bottom-xs"><a class="font-size-sm" data-bi-name="site-header-user-analytics" href="https://learn.microsoft.com/es-es/users/me/analytics/"><!---->Análisis<!----></a></li><li><a data-profile-property="settingsUrl" class="font-size-sm" data-bi-name="site-header-user-settings" href="https://learn.microsoft.com/es-es/users/me/settings/"><!---->Configuración<!----></a></li></ul><div class="border-top padding-top-xs"><a class="docs-sign-out font-size-sm" href="https://learn.microsoft.com/es-es/#" data-bi-name="site-header-sign-out" data-test-id="site-header-user-sign-out"><!---->Cerrar sesión<!----></a></div></div></details><!----> <!----></div>
+				
+			</div>
+			
+		<!-- banner -->
+		<div data-banner="">
+			<div id="disclaimer-holder"></div>
+			
+		</div>
+		<!-- banner end -->
+	
+		</div>
+	</header>
+				 
+
+				<main id="main" role="main" class="layout-body-main " data-bi-name="content" lang="es-es" dir="ltr">
+					
+		<div id="ms--homepage-container">
+			
+		<section id="ms--welcome-hero" data-bi-name="hero" class="hero hero-image gradient-border-right gradient-border-body-accent background-color-body-accent" style="--hero-background-image-light: url(&quot;/media/home-and-directory/answers-in-reach-hero_light.png&quot;); --hero-background-image-dark: url(&quot;/media/home-and-directory/answers-in-reach-hero_dark.png&quot;);">
+			<div class="hero-content">
+				
+				<h1 class="title is-1 gradient-text-vivid padding-bottom-sm margin-bottom-none">
+					Crear con respuestas al alcance de la mano
+				</h1>
+				<p>Explore la documentación oficial, respuestas prácticas y orientación de expertos para trabajar y solucionar problemas con Microsoft.</p>
+
+				<div id="form-wrapper" class="margin-top-sm"><!----><form method="GET" role="search" id="welcome-page-search-form" name="welcome-page-search-form" action="https://learn.microsoft.com/es-es/search/" data-bi-name="home-search-form"><div class="display-flex flex-direction-column flex-direction-row-tablet gap-xxs"><div class="flex-grow-1"><!----><div class="autocomplete display-block" data-bi-name="autocomplete"><!----><div class="field-body control "><input role="combobox" maxlength="100" aria-autocomplete="list" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" id="welcome-page-search-form-autocomplete-input" data-test-id="welcome-page-search-form-autocomplete-input" class="autocomplete-input input input-lg  width-full" type="text" name="terms" aria-expanded="false" aria-owns="ax-0-listbox" aria-controls="ax-0-listbox" aria-activedescendant="" aria-label="Buscar en Microsoft Learn" aria-describedby="ms--welcome-page-search-form-autocomplete-input-description" placeholder="Buscar en Microsoft Learn" data-bi-name="home-search" pattern=".*"> <span hidden="" id="ms--welcome-page-search-form-autocomplete-input-description"><!---->Las sugerencias se filtrarán a medida que escriba<!----></span></div><ul role="listbox" id="ax-0-listbox" data-test-id="welcome-page-search-form-autocomplete-input-listbox" class="autocomplete-suggestions is-vertically-scrollable padding-xxs " aria-label="Sugerencias" hidden=""><!----> <!----></ul><!----></div><input name="category" hidden="" value="">  <!----></div><button class="button button-primary button-filled button-lg width-full width-auto-tablet" type="submit" data-bi-name="home-search-submit" aria-label="Buscar" id="home-search-submit"><span class="icon" aria-hidden="true"><span class="docon docon-search"></span></span><span aria-hidden="true"><!---->Buscar<!----></span></button></div></form><!----></div>
+			</div>
+		</section>
+	 
+		<section id="popular-section" class="uhf-container" data-bi-name="popular-section">
+			<div class="padding-block-lg">
+				<h2 class="title is-2 text-align-center-tablet">Recursos técnicos y formación populares</h2>
+				<ul class=" grid is-3 gap-md gap-lg-desktop margin-top-lg">
+					
+							<li class="grid-item">
+								<article data-bi-name="popular-card" class="card position-relative">
+									<div class="card-content">
+										<h3 class="card-title color-text font-size-xl margin-bottom-sm">
+											Detección de conceptos básicos de IA, Azure y Copilot
+										</h3>
+										
+													<p class="card-content-description color-text-subtle margin-bottom-sm">
+														Desarrolle conocimientos y aptitudes más rápido con los recursos más recientes y las conclusiones de expertos.
+													</p>
+											  
+										
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+							<div class="media-left">
+								<img aria-hidden="true" class="card-template-icon" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/ai-microchip.svg" loading="lazy">
+							</div>
+					  
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/ai" class="has-external-link-indicator card-title">Inteligencia artificial</a>
+					
+				</div>
+			</div>
+		</div>
+	
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+							<div class="media-left">
+								<img aria-hidden="true" class="card-template-icon" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/logo_azure.svg" loading="lazy">
+							</div>
+					  
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/azure" class="has-external-link-indicator card-title">Azure</a>
+					
+				</div>
+			</div>
+		</div>
+	
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+							<div class="media-left">
+								<img aria-hidden="true" class="card-template-icon" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/logo_copilot.svg" loading="lazy">
+							</div>
+					  
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/copilot" class="has-external-link-indicator card-title">Microsoft Copilot</a>
+					
+				</div>
+			</div>
+		</div>
+	
+									</div>
+									
+												<div class="card-footer card-footer-left border-top-none">
+													<div class="card-footer-item padding-block-xs">
+														<a href="https://learn.microsoft.com/docs" class="font-size-sm font-weight-semibold color-hyperlink text-wrap-pretty">
+															Examinar toda la documentación del producto
+															<span aria-hidden="true" class="icon">
+																<span class="docon docon-chevron-right-light"></span>
+															</span>
+														</a>
+													</div>
+												</div>
+										  
+								</article>
+							</li>
+						
+							<li class="grid-item">
+								<article data-bi-name="popular-card" class="card position-relative">
+									<div class="card-content">
+										<h3 class="card-title color-text font-size-xl margin-bottom-sm">
+											Aprendizaje a petición
+										</h3>
+										
+													<p class="card-content-description color-text-subtle margin-bottom-sm">
+														Avance en su carrera técnica con credenciales comprobadas y de formación.
+													</p>
+											  
+										
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+							<div class="media-left">
+								<img aria-hidden="true" class="card-template-icon" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/instructor-led-badge.svg" loading="lazy">
+							</div>
+					  
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/training/courses/ai-900t00" class="has-external-link-indicator card-title">Microsoft Azure Fundamentals</a>
+					
+				</div>
+			</div>
+		</div>
+	
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+							<div class="media-left">
+								<img aria-hidden="true" class="card-template-icon" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/generic-badge.svg" loading="lazy">
+							</div>
+					  
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/training/modules/fundamentals-generative-ai" class="has-external-link-indicator card-title">Aspectos básicos de la IA generativa</a>
+					
+				</div>
+			</div>
+		</div>
+	
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+							<div class="media-left">
+								<img aria-hidden="true" class="card-template-icon" src="./Microsoft Learn_ Cree con respuestas al alcance de la mano_files/icon-azure-cloud.svg" loading="lazy">
+							</div>
+					  
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts" class="has-external-link-indicator card-title">Aspectos básicos de Microsoft Azure: Descripción de los conceptos de la nube</a>
+					
+				</div>
+			</div>
+		</div>
+	
+									</div>
+									
+												<div class="card-footer card-footer-left border-top-none">
+													<div class="card-footer-item padding-block-xs">
+														<a href="https://learn.microsoft.com/training/browse/" class="font-size-sm font-weight-semibold color-hyperlink text-wrap-pretty">
+															Examinar todo el entrenamiento
+															<span aria-hidden="true" class="icon">
+																<span class="docon docon-chevron-right-light"></span>
+															</span>
+														</a>
+													</div>
+												</div>
+										  
+								</article>
+							</li>
+						
+							<li class="grid-item">
+								<article data-bi-name="popular-card" class="card position-relative">
+									<div class="card-content">
+										<h3 class="card-title color-text font-size-xl margin-bottom-sm">
+											Recursos adicionales
+										</h3>
+										
+													<p class="card-content-description color-text-subtle margin-bottom-sm">
+														Pregunte a nuestra Developer Community preguntas técnicas u obtenga aptitudes aplicadas y certificaciones comprobadas.
+													</p>
+											  
+										
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/answers" class="has-external-link-indicator card-title">Formular una pregunta</a>
+					
+								<p class="card-content-description color-text-subtle margin-top-xxs">
+									Únase a nuestra comunidad tecnológica de Preguntas y respuestas para formular preguntas, compartir conocimientos y aprender juntos.
+								</p>
+						  
+				</div>
+			</div>
+		</div>
+	
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/credentials" class="has-external-link-indicator card-title">Obtener credenciales</a>
+					
+								<p class="card-content-description color-text-subtle margin-top-xxs">
+									Explore las credenciales, incluidas las aptitudes reales, basadas en escenarios y las credenciales comprobadas y reconocidas por el sector.
+								</p>
+						  
+				</div>
+			</div>
+		</div>
+	
+		<div class="margin-top-sm">
+			<div class="media align-items-center">
+				
+				<div class="media-content">
+					<a href="https://learn.microsoft.com/training/student-hub/certifications" class="has-external-link-indicator card-title">Obtener certificaciones de alumnos</a>
+					
+								<p class="card-content-description color-text-subtle margin-top-xxs">
+									Destaca por contratar administradores con Microsoft Certification y hacer exámenes a un precio de estudiante con descuento.
+								</p>
+						  
+				</div>
+			</div>
+		</div>
+	
+									</div>
+									
+								</article>
+							</li>
+						
+				</ul>
+			</div>
+		</section>
+	
+			
+		<section id="ms--highlight-section" class="uhf-container margin-bottom-lg" data-bi-name="highlight-section">
+			<div class="hero hero-sm hero-image background-color-body-accent gradient-border-right gradient-border-body-accent border-radius-lg margin-block-md-tablet padding-inline-lg-tablet" style="--hero-background-image-light: url(&quot;/media/home-and-directory/hero_mcp.png&quot;); --hero-background-image-dark: url(&quot;/media/home-and-directory/hero_mcp.png&quot;);">
+				<div class="hero-content">
+					<h2 class="title is-2 margin-bottom-md">Introducción a Microsoft Learn MCP Server</h2>
+					<p>Cree un agente personalizado que use Learn MCP Server para responder a todas las preguntas de sus usuarios con la documentación de confianza de Microsoft.</p>
+					<div class="margin-top-xs">
+						<a href="https://learn.microsoft.com/training/support/mcp" class="button button-clear border" data-bi-name="create-plan-ai">
+							
+										<span class="icon" aria-hidden="true">
+											<span class="docon docon-sparkle"></span>
+										</span>
+								  
+							<span> Comience a crear soluciones </span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	
+		</div>
+	
+				</main>
+				  <div class="layout-body-footer " data-bi-name="layout-footer">
+		<footer id="footer" data-test-id="footer" data-bi-name="footer" class="footer-layout padding-xs padding-sm-desktop has-default-focus border-top" role="contentinfo">
+			<div class="display-flex gap-xs flex-wrap-wrap is-full-height padding-right-lg-desktop">
+				
+		<a data-mscc-ic="false" href="https://learn.microsoft.com/es-es/locale?target=https%3A%2F%2Flearn.microsoft.com%2Fes-es%2F" data-bi-name="select-locale" class="locale-selector-link flex-shrink-0 button button-sm button-clear external-link-indicator" id="" title="" aria-label="Selector de idioma del contenido. Actualmente está establecido en Español (España)."><span class="icon" aria-hidden="true"><span class="docon docon-world"></span></span><span class="local-selector-link-text">Español (España)</span></a>
+	 <div class="ccpa-privacy-link" data-ccpa-privacy-link="">
+		
+		<a data-mscc-ic="false" href="https://aka.ms/yourcaliforniaprivacychoices" data-bi-name="your-privacy-choices" class="button button-sm button-clear flex-shrink-0 external-link-indicator" id="" title="">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 14" xml:space="preserve" height="16" width="43" aria-hidden="true" focusable="false">
+			<path d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z" style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"></path>
+			<path d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z" style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"></path>
+			<path d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z" style="fill:#fff"></path>
+			<path d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z" style="fill:#06f"></path>
+		</svg>
+	
+			<span>Sus opciones de privacidad</span></a>
+	
+	</div>
+				<div class="flex-shrink-0">
+		<div class="dropdown has-caret-up">
+			<button data-test-id="theme-selector-button" class="dropdown-trigger button button-clear button-sm inner-focus theme-dropdown-trigger" aria-controls="{{ themeMenuId }}" aria-haspopup="true" aria-expanded="false" data-bi-name="theme">
+				<span class="icon" aria-hidden="true"><span class="docon docon-sun"></span></span>
+				<span>Tema</span>
+				<span class="icon expanded-indicator" aria-hidden="true">
+					<span class="docon docon-chevron-down-light"></span>
+				</span>
+			</button>
+			<div class="dropdown-menu" id="{{ themeMenuId }}" role="menu">
+				<ul class="theme-selector padding-xxs" data-test-id="theme-dropdown-menu" role="none">
+					<li class="theme display-block" role="none">
+						<button class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left" role="menuitemradio" aria-checked="false" data-theme-to="light" tabindex="-1">
+							<span class="theme-light margin-right-xxs">
+								<span class="theme-selector-icon border display-inline-block has-body-background" aria-hidden="true">
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background"></rect>
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary"></rect>
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary"></rect>
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary"></rect>
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary"></rect>
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary"></rect>
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary"></rect>
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary"></rect>
+									</svg>
+								</span>
+							</span>
+							<span> Claro </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left is-selected" role="menuitemradio" aria-checked="true" data-theme-to="dark" tabindex="-1">
+							<span class="theme-dark margin-right-xxs">
+								<span class="border theme-selector-icon display-inline-block has-body-background" aria-hidden="true">
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background"></rect>
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary"></rect>
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary"></rect>
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary"></rect>
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary"></rect>
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary"></rect>
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary"></rect>
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary"></rect>
+									</svg>
+								</span>
+							</span>
+							<span> Oscuro </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left" role="menuitemradio" aria-checked="false" data-theme-to="high-contrast" tabindex="-1">
+							<span class="theme-high-contrast margin-right-xxs">
+								<span class="border theme-selector-icon display-inline-block has-body-background" aria-hidden="true">
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background"></rect>
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary"></rect>
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary"></rect>
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary"></rect>
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary"></rect>
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary"></rect>
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary"></rect>
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary"></rect>
+									</svg>
+								</span>
+							</span>
+							<span> Contraste alto </span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+			</div>
+			<ul class="links" data-bi-name="footerlinks">
+				<li class="manage-cookies-holder" hidden=""></li>
+				<li>
+		
+		<a data-mscc-ic="false" href="https://learn.microsoft.com/es-es/principles-for-ai-generated-content" data-bi-name="aiDisclaimer" class=" external-link-indicator" id="" title="">Declinación de responsabilidades de IA</a>
+	
+	</li><li>
+		
+		<a data-mscc-ic="false" href="https://learn.microsoft.com/es-es/previous-versions/" data-bi-name="archivelink" class=" external-link-indicator" id="" title="">Versiones anteriores</a>
+	
+	</li> <li>
+		
+		<a data-mscc-ic="false" href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog" data-bi-name="bloglink" class=" external-link-indicator" id="" title="">Blog</a>
+	
+	</li> <li>
+		
+		<a data-mscc-ic="false" href="https://learn.microsoft.com/es-es/contribute" data-bi-name="contributorGuide" class=" external-link-indicator" id="" title="">Contribuir</a>
+	
+	</li><li>
+		
+		<a data-mscc-ic="false" href="https://go.microsoft.com/fwlink/?LinkId=521839" data-bi-name="privacy" class=" external-link-indicator" id="" title="">Privacidad</a>
+	
+	</li><li>
+		
+		<a data-mscc-ic="false" href="https://go.microsoft.com/fwlink/?linkid=2259814" data-bi-name="consumer-health-privacy" class=" external-link-indicator" id="" title="">Privacidad de estado del consumidor</a>
+	
+	</li><li>
+		
+		<a data-mscc-ic="false" href="https://learn.microsoft.com/es-es/legal/termsofuse" data-bi-name="termsofuse" class=" external-link-indicator" id="" title="">Términos de uso</a>
+	
+	</li><li>
+		
+		<a data-mscc-ic="false" href="https://www.microsoft.com/legal/intellectualproperty/Trademarks/" data-bi-name="trademarks" class=" external-link-indicator" id="" title="">Marcas comerciales</a>
+	
+	</li>
+				<li>© Microsoft 2026</li>
+			</ul>
+		</footer>
+	
+			
+		</div><div role="alert" aria-live="assertive" aria-relevant="additions" aria-atomic="true" class="visually-hidden" id="assertive-live-region"></div><div role="status" aria-live="polite" aria-relevant="additions" aria-atomic="true" class="visually-hidden" id="polite-live-region"></div></body></html>
