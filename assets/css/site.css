@@ -108,8 +108,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .breadcrumbs {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 9px;
-    margin-bottom: 22px;
+    min-height: var(--header-height);
+    margin: -22px -28px 22px;
+    padding: 12px 28px;
+    border-bottom: 1px solid var(--border);
+    background: var(--page);
     color: var(--muted);
     font-size: 14px;
 }
@@ -398,6 +403,7 @@ p { max-width: 76ch; }
         grid-template-columns: 52px minmax(0, 1fr);
     }
     body.explorer-collapsed .docs-grid .doc-article { max-width: none; }
+    body.explorer-collapsed .doc-article .sample-note { max-width: none; }
     body.explorer-collapsed .docs-grid > .sidebar {
         width: 52px;
         margin-left: -28px;
@@ -448,6 +454,7 @@ p { max-width: 76ch; }
     .menu-icon::after { top: 6px; }
     .site-header nav { grid-column: 1 / -1; gap: 16px; font-size: 14px; }
     .portal, .page { padding: 18px 16px 42px; }
+    .breadcrumbs { margin: -18px -16px 18px; padding: 12px 16px; }
     .portal-hero { margin: 24px 0 44px; text-align: left; }
     .portal-hero h1, .portal-hero .intro { margin-left: 0; }
     .section-heading { align-items: flex-start; flex-direction: column; }
