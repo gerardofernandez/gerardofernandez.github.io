@@ -158,6 +158,11 @@
         var article = document.querySelector(".doc-article");
         var sections = article ? article.querySelectorAll("section[id]") : [];
         if (!sections.length) return;
+        var mobileToc = document.querySelector("[data-mobile-toc]");
+        var insertionPoint = article.querySelector(".intro") || article.querySelector("h1");
+        if (mobileToc && insertionPoint) {
+            insertionPoint.insertAdjacentElement("afterend", mobileToc.closest(".mobile-toc"));
+        }
 
         var heading = document.createElement("h2");
         heading.textContent = "En este artículo";
@@ -175,7 +180,6 @@
         container.appendChild(heading);
         container.appendChild(list);
 
-        var mobileToc = document.querySelector("[data-mobile-toc]");
         if (mobileToc) {
             mobileToc.innerHTML = "";
             mobileToc.appendChild(list.cloneNode(true));

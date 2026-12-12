@@ -366,12 +366,13 @@ p { max-width: 76ch; }
     .docs-grid .toc { display: none; }
     .mobile-toc { display: block; margin: 24px 0; }
     .mobile-toc h2 { margin: 0 0 8px; font-size: 17px; }
+    .mobile-toc li { margin: 0; }
     .mobile-toc a {
         display: block;
-        padding: 5px 14px;
+        padding: 2px 14px;
         color: var(--link);
-        font-size: 14px;
-        line-height: 1.45;
+        font-size: 13px;
+        line-height: 1.5;
     }
     .mobile-toc a[aria-current="location"] {
         color: var(--link);
