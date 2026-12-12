@@ -5,6 +5,7 @@
         { label: "Inicio", href: "/" },
         { label: "Acerca de mí", href: "/acerca-de-mi.html" },
         { label: "Experiencia laboral", href: "/experiencia/" },
+        { label: "Sesión de usuario", href: "/iniciar-sesion.html" },
         {
             label: "Noticias",
             children: [
@@ -270,6 +271,20 @@
         });
     }
 
+    function initLoginDemo() {
+        var form = document.querySelector("[data-login-form]");
+        if (!form) return;
+
+        var status = document.querySelector("[data-login-status]");
+        var button = form.querySelector("[data-login-submit]");
+        form.addEventListener("submit", function (event) { event.preventDefault(); });
+        button.addEventListener("click", function () {
+            if (!form.reportValidity()) return;
+            status.hidden = false;
+            status.textContent = "La autenticación aún no está configurada. No se envió ni se guardó ningún dato.";
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         if (document.documentElement.dataset.personalSiteReady === "true") return;
         document.documentElement.dataset.personalSiteReady = "true";
@@ -278,6 +293,7 @@
         initHomeSearch();
         initDrawer();
         initExplorerCollapse();
+        initLoginDemo();
 
         if (document.querySelector(".doc-article section[id]")) {
             var ticking = false;
