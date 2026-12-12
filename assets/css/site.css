@@ -11,8 +11,8 @@
     --link-hover: #004e8c;
     --accent: #d83b01;
     --header-height: 48px;
-    --left-width: 260px;
-    --right-width: 220px;
+    --left-width: 375px;
+    --right-width: 250px;
     --article-width: 860px;
 }
 
@@ -197,6 +197,14 @@ h3 {
     line-height: 1.4;
 }
 
+.sidebar summary a {
+    display: inline;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
 .sidebar details[open] summary {
     border-left-color: transparent;
 }
@@ -237,6 +245,19 @@ h3 {
     margin: 0 0 12px;
     font-size: 16px;
     letter-spacing: 0;
+}
+
+.sidebar .search-box {
+    display: block;
+    margin: 0 0 16px;
+    padding: 8px 10px;
+    font-size: 15px;
+}
+
+.sidebar .search-empty {
+    margin: 12px 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
 }
 
 .sidebar ul,
