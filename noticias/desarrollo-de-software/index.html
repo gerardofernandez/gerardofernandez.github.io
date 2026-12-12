@@ -17,14 +17,15 @@
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
+    <button class="drawer-toggle" type="button" aria-label="Abrir navegación" aria-controls="site-drawer" aria-expanded="false" data-drawer-toggle><span class="menu-icon" aria-hidden="true"></span></button>
     <a class="brand" href="/" aria-label="Gerardo Fernández, inicio"><span class="brand-mark" aria-hidden="true">GF</span><span>Gerardo Fernández <small>Software y tecnología</small></span></a>
     <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/acerca-de-mi.html">Acerca de mí</a><a href="/experiencia/">Experiencia</a><a href="/noticias/" aria-current="page">Noticias</a></nav>
 </header>
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>
 <main class="page" id="contenido">
     <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">›</span><a href="/noticias/">Noticias</a><span aria-hidden="true">›</span><span aria-current="page">Desarrollo de software</span></nav>
-    <div class="mobile-navigation"><details><summary>Explorar el sitio</summary><nav aria-label="Mapa del sitio" data-mobile-tree></nav></details></div>
     <div class="docs-grid no-toc">
-        <aside class="sidebar" aria-label="Mapa del sitio" data-site-tree></aside>
+        <aside class="sidebar" id="site-drawer" aria-label="Mapa del sitio" data-site-tree></aside>
         <article class="doc-article">
             <p class="eyebrow">Tema · Noticias y análisis</p>
             <h1>Desarrollo de software</h1>

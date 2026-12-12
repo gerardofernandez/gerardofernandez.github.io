@@ -17,6 +17,7 @@
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
+    <button class="drawer-toggle" type="button" aria-label="Abrir navegación" aria-controls="site-drawer" aria-expanded="false" data-drawer-toggle><span class="menu-icon" aria-hidden="true"></span></button>
     <a class="brand" href="/" aria-label="Gerardo Fernández, inicio">
         <span class="brand-mark" aria-hidden="true">GF</span>
         <span>Gerardo Fernández <small>Software y tecnología</small></span>
@@ -28,6 +29,8 @@
         <a href="/noticias/">Noticias</a>
     </nav>
 </header>
+<aside class="sidebar portal-drawer" id="site-drawer" aria-label="Mapa del sitio" data-site-tree></aside>
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>
 <main class="portal" id="contenido">
     <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/" aria-current="page">Inicio</a></nav>
     <section class="portal-hero">

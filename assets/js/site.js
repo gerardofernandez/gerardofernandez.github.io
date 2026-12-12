@@ -110,8 +110,18 @@
 
     function renderTree(sidebar) {
         sidebar.innerHTML = "";
+        var heading = document.createElement("div");
+        heading.className = "sidebar-heading";
         var title = document.createElement("h2");
         title.textContent = "Explorar el sitio";
+        var closeButton = document.createElement("button");
+        closeButton.className = "drawer-close";
+        closeButton.type = "button";
+        closeButton.setAttribute("aria-label", "Cerrar navegación");
+        closeButton.setAttribute("data-drawer-close", "");
+        closeButton.textContent = "×";
+        heading.appendChild(title);
+        heading.appendChild(closeButton);
         var search = document.createElement("input");
         search.className = "sidebar-search";
         search.type = "search";
@@ -132,7 +142,7 @@
         empty.setAttribute("aria-live", "polite");
 
         nav.appendChild(list);
-        sidebar.appendChild(title);
+        sidebar.appendChild(heading);
         sidebar.appendChild(search);
         sidebar.appendChild(nav);
         sidebar.appendChild(empty);
@@ -141,11 +151,6 @@
             empty.hidden = filterTree(list, search.value.trim().toLocaleLowerCase());
         });
 
-        var mobileTree = document.querySelector("[data-mobile-tree]");
-        if (mobileTree) {
-            mobileTree.innerHTML = "";
-            mobileTree.appendChild(list.cloneNode(true));
-        }
     }
 
     function renderToc(container) {
@@ -155,7 +160,7 @@
         if (!sections.length) return;
 
         var heading = document.createElement("h2");
-        heading.textContent = "En esta página";
+        heading.textContent = "En este artículo";
         var list = document.createElement("ul");
         Array.prototype.forEach.call(sections, function (section) {
             var sectionHeading = section.querySelector("h2");
@@ -210,12 +215,41 @@
         });
     }
 
+    function initDrawer() {
+        var toggle = document.querySelector("[data-drawer-toggle]");
+        var sidebar = document.querySelector("[data-site-tree]");
+        var backdrop = document.querySelector("[data-drawer-backdrop]");
+        if (!toggle || !sidebar || !backdrop) return;
+
+        var closeButton = sidebar.querySelector("[data-drawer-close]");
+        function setOpen(open) {
+            document.body.classList.toggle("site-nav-open", open);
+            backdrop.hidden = !open;
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
+            if (open) sidebar.querySelector(".sidebar-search").focus();
+            else toggle.focus();
+        }
+
+        toggle.addEventListener("click", function () {
+            setOpen(!document.body.classList.contains("site-nav-open"));
+        });
+        if (closeButton) closeButton.addEventListener("click", function () { setOpen(false); });
+        backdrop.addEventListener("click", function () { setOpen(false); });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && document.body.classList.contains("site-nav-open")) {
+                setOpen(false);
+            }
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         if (document.documentElement.dataset.personalSiteReady === "true") return;
         document.documentElement.dataset.personalSiteReady = "true";
         document.querySelectorAll("[data-site-tree]").forEach(renderTree);
         document.querySelectorAll("[data-toc]").forEach(renderToc);
         initHomeSearch();
+        initDrawer();
 
         if (document.querySelector(".doc-article section[id]")) {
             var ticking = false;

@@ -17,18 +17,19 @@
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
+    <button class="drawer-toggle" type="button" aria-label="Abrir navegación" aria-controls="site-drawer" aria-expanded="false" data-drawer-toggle><span class="menu-icon" aria-hidden="true"></span></button>
     <a class="brand" href="/" aria-label="Gerardo Fernández, inicio"><span class="brand-mark" aria-hidden="true">GF</span><span>Gerardo Fernández <small>Software y tecnología</small></span></a>
     <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/acerca-de-mi.html">Acerca de mí</a><a href="/experiencia/" aria-current="page">Experiencia</a><a href="/noticias/">Noticias</a></nav>
 </header>
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>
 <main class="page" id="contenido">
     <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Experiencia laboral</span></nav>
-    <div class="mobile-navigation"><details><summary>Explorar el sitio</summary><nav aria-label="Mapa del sitio" data-mobile-tree></nav></details></div>
-    <div class="mobile-toc"><details><summary>En esta página</summary><nav aria-label="En esta página" data-mobile-toc></nav></details></div>
     <div class="docs-grid">
-        <aside class="sidebar" aria-label="Mapa del sitio" data-site-tree></aside>
+        <aside class="sidebar" id="site-drawer" aria-label="Mapa del sitio" data-site-tree></aside>
         <article class="doc-article">
             <p class="eyebrow">Trayectoria profesional</p>
             <h1>Experiencia laboral</h1>
+            <section class="mobile-toc" aria-labelledby="mobile-toc-title"><h2 id="mobile-toc-title">En este artículo</h2><nav aria-label="En este artículo" data-mobile-toc></nav></section>
             <p class="sample-note"><strong>Datos ficticios de demostración:</strong> sustituye empresas, periodos, funciones y resultados por tu historial real antes de publicar.</p>
             <p class="intro">Una selección de responsabilidades y aprendizajes relacionados con el diseño, desarrollo y evolución de productos de software.</p>
             <section id="actualidad">
@@ -60,7 +61,7 @@
                 <p>Cuando reemplaces estos ejemplos, prioriza resultados verificables: mejoras de rendimiento, reducción de tiempos, calidad de servicio, colaboración entre equipos o impacto en la experiencia de clientes. Evita compartir información confidencial.</p>
             </section>
         </article>
-        <aside class="toc" aria-label="En esta página" data-toc></aside>
+        <aside class="toc" aria-label="En este artículo" data-toc></aside>
     </div>
 </main>
 <footer class="site-footer"><span>© 2026 Gerardo Fernández</span><a href="/acerca-de-mi.html">Acerca de mí</a></footer>
