@@ -41,15 +41,33 @@
     </div>
     <div class="docs-layout">
         <aside class="sidebar" aria-label="Categorías de reflexiones">
-            <h2>Reflexiones</h2>
-            <ul>
-                <li><a href="/reflexiones/">Todos</a></li>
-                <li><a href="/reflexiones/categorias/ingenieria-software.html">Ingeniería de software</a></li>
-                <li><a href="/reflexiones/categorias/arquitectura.html">Arquitectura</a></li>
-                <li><a href="/reflexiones/categorias/ia.html">IA</a></li>
-                <li><a href="/reflexiones/categorias/innovacion.html">Innovación</a></li>
-                <li><a href="/reflexiones/categorias/vende-humo.html" aria-current="page">Vende humo</a></li>
-            </ul>
+            <h2>Mapa del sitio</h2>
+            <nav aria-label="Árbol de navegación del sitio">
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li>
+                        <details open>
+                            <summary>Reflexiones</summary>
+                            <ul>
+                                <li><a href="/reflexiones/">Todos</a></li>
+                                <li><a href="/reflexiones/categorias/ingenieria-software.html">Ingeniería de software</a></li>
+                                <li><a href="/reflexiones/categorias/arquitectura.html">Arquitectura</a></li>
+                                <li><a href="/reflexiones/categorias/ia.html">IA</a></li>
+                                <li><a href="/reflexiones/categorias/innovacion.html">Innovación</a></li>
+                                <li>
+                                    <details open>
+                                        <summary>Vende humo</summary>
+                                        <ul>
+                                            <li><a href="/reflexiones/la-ingenieria-de-software-murio-otra-vez.html" aria-current="page">La ingeniería de software murió otra vez</a></li>
+                                            <li><a href="/reflexiones/php-murio-otra-vez.html">PHP murió otra vez</a></li>
+                                        </ul>
+                                    </details>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </nav>
         </aside>
         <article class="article-content">
             <h1>La ingeniería de software murió otra vez</h1>
