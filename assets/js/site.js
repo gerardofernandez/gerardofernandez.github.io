@@ -120,7 +120,16 @@
         closeButton.setAttribute("aria-label", "Cerrar navegación");
         closeButton.setAttribute("data-drawer-close", "");
         closeButton.textContent = "×";
+        var explorerToggle = document.createElement("button");
+        explorerToggle.className = "explorer-toggle";
+        explorerToggle.type = "button";
+        explorerToggle.setAttribute("aria-label", "Contraer panel de exploración");
+        explorerToggle.setAttribute("aria-controls", sidebar.id);
+        explorerToggle.setAttribute("aria-expanded", "true");
+        explorerToggle.setAttribute("data-explorer-toggle", "");
+        explorerToggle.textContent = "«";
         heading.appendChild(title);
+        heading.appendChild(explorerToggle);
         heading.appendChild(closeButton);
         var search = document.createElement("input");
         search.className = "sidebar-search";
@@ -247,6 +256,20 @@
         });
     }
 
+    function initExplorerCollapse() {
+        var sidebar = document.querySelector("[data-site-tree]");
+        var toggle = sidebar && sidebar.querySelector("[data-explorer-toggle]");
+        if (!sidebar || !toggle) return;
+
+        toggle.addEventListener("click", function () {
+            var expanded = toggle.getAttribute("aria-expanded") !== "true";
+            document.body.classList.toggle("explorer-collapsed", !expanded);
+            toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+            toggle.setAttribute("aria-label", expanded ? "Contraer panel de exploración" : "Expandir panel de exploración");
+            toggle.textContent = expanded ? "«" : "»";
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         if (document.documentElement.dataset.personalSiteReady === "true") return;
         document.documentElement.dataset.personalSiteReady = "true";
@@ -254,6 +277,7 @@
         document.querySelectorAll("[data-toc]").forEach(renderToc);
         initHomeSearch();
         initDrawer();
+        initExplorerCollapse();
 
         if (document.querySelector(".doc-article section[id]")) {
             var ticking = false;

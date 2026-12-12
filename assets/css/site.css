@@ -97,7 +97,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .site-header nav { display: flex; flex-wrap: wrap; gap: 22px; }
 .site-header nav a { color: var(--text); font-size: 15px; }
 .site-header nav a[aria-current="page"] { font-weight: 650; }
-.drawer-toggle, .drawer-close, .portal-drawer { display: none; }
+.drawer-toggle, .drawer-close, .portal-drawer, .explorer-toggle { display: none; }
 .drawer-backdrop { display: none; }
 
 .portal, .page {
@@ -246,6 +246,19 @@ p { max-width: 76ch; }
 }
 .sidebar h2, .toc h2 { margin: 0 0 14px; font-size: 16px; letter-spacing: 0; }
 .sidebar-heading { display: flex; align-items: center; justify-content: space-between; }
+.explorer-toggle {
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+}
+.explorer-toggle:hover { background: var(--surface-hover); color: var(--text); }
 .sidebar-search {
     width: 100%;
     min-height: 40px;
@@ -377,6 +390,31 @@ p { max-width: 76ch; }
     .mobile-toc a[aria-current="location"] {
         color: var(--link);
         font-weight: 400;
+    }
+}
+@media (min-width: 761px) {
+    .docs-grid .explorer-toggle { display: inline-grid; }
+    body.explorer-collapsed .docs-grid {
+        grid-template-columns: 52px minmax(0, 1fr);
+    }
+    body.explorer-collapsed .docs-grid .doc-article { max-width: none; }
+    body.explorer-collapsed .docs-grid > .sidebar {
+        width: 52px;
+        margin-left: -28px;
+        overflow: hidden;
+        padding: 18px 8px;
+    }
+    body.explorer-collapsed .sidebar-heading { justify-content: center; }
+    body.explorer-collapsed .sidebar-heading h2,
+    body.explorer-collapsed .sidebar-search,
+    body.explorer-collapsed .sidebar > nav,
+    body.explorer-collapsed .sidebar > .tree-empty,
+    body.explorer-collapsed .sidebar .drawer-close { display: none; }
+    body.explorer-collapsed .sidebar .explorer-toggle { display: inline-grid; }
+}
+@media (min-width: 1251px) {
+    body.explorer-collapsed .docs-grid:not(.no-toc) {
+        grid-template-columns: 52px minmax(0, 1fr) var(--toc-width);
     }
 }
 @media (max-width: 760px) {
