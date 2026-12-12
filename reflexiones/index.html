@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Artículos y reflexiones sobre tecnología, ingeniería de software, arquitectura e inteligencia artificial.">
+    <meta name="description" content="Artículos y reflexiones sobre ingeniería de software, arquitectura, inteligencia artificial e innovación.">
+    <meta name="author" content="Gerardo Fernández">
     <title>Reflexiones | Gerardo Fernández</title>
     <link rel="canonical" href="https://gerardofernandez.github.io/reflexiones/">
     <meta property="og:title" content="Reflexiones | Gerardo Fernández">
     <meta property="og:description" content="Ideas y análisis sobre tecnología e ingeniería de software.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gerardofernandez.github.io/reflexiones/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/rss+xml" title="Reflexiones de Gerardo Fernández" href="/feed.xml">
     <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -21,28 +23,44 @@
         <nav class="menu" aria-label="Navegación principal">
             <a href="/">Inicio</a>
             <a href="/reflexiones/" aria-current="page">Reflexiones</a>
+            <a href="/reflexiones/busqueda.html">Buscar</a>
         </nav>
     </div>
 </header>
 <main class="page" id="contenido">
-    <nav class="breadcrumb" aria-label="Migas de pan">
-        Inicio › Reflexiones
-    </nav>
-    <h1>Reflexiones</h1>
-    <p class="lead">No discuto personas. Discuto ideas.</p>
-    <article class="article">
-        <p class="article-date"><time datetime="2026-12-11">11 de diciembre de 2026</time></p>
-        <h2 class="article-title"><a href="la-ingenieria-de-software-murio-otra-vez.html">La ingeniería de software murió otra vez</a></h2>
-        <p class="article-summary">Reflexión crítica sobre la tendencia de declarar muerta la ingeniería cada vez que aparece una nueva herramienta.</p>
-    </article>
-    <article class="article">
-        <p class="article-date"><time datetime="2026-12-11">11 de diciembre de 2026</time></p>
-        <h2 class="article-title"><a href="php-murio-otra-vez.html">PHP murió otra vez</a></h2>
-        <p class="article-summary">Internet volvió a anunciar la muerte de PHP. Otra vez.</p>
-    </article>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> › <a href="/reflexiones/">Reflexiones</a></nav>
+    <div class="docs-layout reflections-layout">
+        <aside class="sidebar" aria-label="Categorías de reflexiones">
+            <h2>Reflexiones</h2>
+            <ul>
+                <li><a href="/reflexiones/" aria-current="page">Todos</a></li>
+                <li><a href="/reflexiones/categorias/ingenieria-software.html">Ingeniería de software</a></li>
+                <li><a href="/reflexiones/categorias/arquitectura.html">Arquitectura</a></li>
+                <li><a href="/reflexiones/categorias/ia.html">IA</a></li>
+                <li><a href="/reflexiones/categorias/innovacion.html">Innovación</a></li>
+                <li><a href="/reflexiones/categorias/vende-humo.html">Vende humo</a></li>
+                <li><a href="/reflexiones/tags.html">Etiquetas</a></li>
+                <li><a href="/reflexiones/busqueda.html">Búsqueda</a></li>
+            </ul>
+        </aside>
+        <section>
+            <h1>Reflexiones</h1>
+            <p class="lead">No discuto personas. Discuto ideas.</p>
+            <div class="article-list">
+                <article class="article" data-category="Vende humo">
+                    <p class="article-date"><time datetime="2026-12-11">11 de diciembre de 2026 · 5 minutos</time></p>
+                    <h2 class="article-title"><a href="la-ingenieria-de-software-murio-otra-vez.html">La ingeniería de software murió otra vez</a></h2>
+                    <p class="article-summary">Por qué confundir una nueva herramienta con el fin de una disciplina es un error recurrente.</p>
+                </article>
+                <article class="article" data-category="Vende humo">
+                    <p class="article-date"><time datetime="2026-12-11">11 de diciembre de 2026 · 4 minutos</time></p>
+                    <h2 class="article-title"><a href="php-murio-otra-vez.html">PHP murió otra vez</a></h2>
+                    <p class="article-summary">Internet vuelve a anunciar la muerte de una tecnología que sigue generando valor.</p>
+                </article>
+            </div>
+        </section>
+    </div>
 </main>
-<footer class="footer">
-    <p>© 2026 Gerardo Fernández</p>
-</footer>
+<footer class="footer"><p>© 2026 Gerardo Fernández</p></footer>
 </body>
 </html>

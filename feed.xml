@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Gerardo Fernández - Reflexiones</title>
+        <link>https://gerardofernandez.github.io/reflexiones/</link>
+        <description>Reflexiones sobre tecnología e ingeniería de software.</description>
+        <language>es</language>
+        <item>
+            <title>La ingeniería de software murió otra vez</title>
+            <link>https://gerardofernandez.github.io/reflexiones/la-ingenieria-de-software-murio-otra-vez.html</link>
+            <guid>https://gerardofernandez.github.io/reflexiones/la-ingenieria-de-software-murio-otra-vez.html</guid>
+            <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+            <description>Una reflexión sobre el valor persistente de la ingeniería de software.</description>
+        </item>
+        <item>
+            <title>PHP murió otra vez</title>
+            <link>https://gerardofernandez.github.io/reflexiones/php-murio-otra-vez.html</link>
+            <guid>https://gerardofernandez.github.io/reflexiones/php-murio-otra-vez.html</guid>
+            <pubDate>Fri, 11 Dec 2026 11:00:00 GMT</pubDate>
+            <description>Una reflexión sobre las tecnologías útiles y los ciclos de moda.</description>
+        </item>
+    </channel>
+</rss>

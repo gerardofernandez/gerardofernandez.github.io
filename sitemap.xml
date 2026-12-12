@@ -19,5 +19,12 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
         <loc>https://gerardofernandez.github.io/reflexiones/php-murio-otra-vez.html</loc>
         <lastmod>2026-12-11</lastmod>
     </url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/busqueda.html</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/tags.html</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/categorias/ingenieria-software.html</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/categorias/arquitectura.html</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/categorias/ia.html</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/categorias/innovacion.html</loc><lastmod>2026-12-11</lastmod></url>
+    <url><loc>https://gerardofernandez.github.io/reflexiones/categorias/vende-humo.html</loc><lastmod>2026-12-11</lastmod></url>
 
 </urlset>
