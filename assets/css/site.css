@@ -71,6 +71,36 @@ a:hover {
     text-decoration: underline;
 }
 
+a:focus-visible,
+summary:focus-visible {
+
+    outline: 3px solid var(--link);
+
+    outline-offset: 3px;
+}
+
+.skip-link {
+
+    position: absolute;
+
+    left: -9999px;
+
+    top: 8px;
+
+    z-index: 200;
+
+    background: var(--bg);
+
+    border: 2px solid var(--link);
+
+    padding: 8px 12px;
+}
+
+.skip-link:focus {
+
+    left: 8px;
+}
+
 .header {
 
     position: sticky;
@@ -115,6 +145,13 @@ a:hover {
     display: flex;
 
     gap: 24px;
+}
+
+.menu a[aria-current="page"] {
+
+    color: var(--text);
+
+    font-weight: 600;
 }
 
 .page {
@@ -196,6 +233,22 @@ h1 {
     width: 100%;
 }
 
+.article-content section {
+
+    scroll-margin-top: 90px;
+}
+
+.article-content h2 {
+
+    margin-top: 42px;
+}
+
+.article-content p,
+.article-content li {
+
+    max-width: 72ch;
+}
+
 .article {
 
     padding: 30px 0;
@@ -244,6 +297,46 @@ h1 {
     color: var(--text-secondary);
 
     padding: 20px;
+}
+
+.footer p {
+
+    margin: 0;
+}
+
+.home-content {
+
+    max-width: 760px;
+
+    min-height: 55vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.button {
+
+    display: inline-block;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    background: var(--surface);
+
+    padding: 10px 14px;
+
+    font-weight: 600;
+}
+
+.button:hover {
+
+    border-color: var(--link);
+
+    text-decoration: none;
 }
 
 .toc-mobile {

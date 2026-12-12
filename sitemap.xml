@@ -4,35 +4,20 @@
 xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url>
-
-        <loc>
-            https://gerardofernandez.github.io/
-        </loc>
-
+        <loc>https://gerardofernandez.github.io/</loc>
+        <lastmod>2026-12-11</lastmod>
     </url>
-
     <url>
-
-        <loc>
-            https://gerardofernandez.github.io/reflexiones/
-        </loc>
-
+        <loc>https://gerardofernandez.github.io/reflexiones/</loc>
+        <lastmod>2026-12-11</lastmod>
     </url>
-
     <url>
-
-        <loc>
-            https://gerardofernandez.github.io/reflexiones/la-ingenieria-de-software-murio-otra-vez.html
-        </loc>
-
+        <loc>https://gerardofernandez.github.io/reflexiones/la-ingenieria-de-software-murio-otra-vez.html</loc>
+        <lastmod>2026-12-11</lastmod>
     </url>
-
     <url>
-
-        <loc>
-            https://gerardofernandez.github.io/reflexiones/php-murio-otra-vez.html
-        </loc>
-
+        <loc>https://gerardofernandez.github.io/reflexiones/php-murio-otra-vez.html</loc>
+        <lastmod>2026-12-11</lastmod>
     </url>
 
 </urlset>
