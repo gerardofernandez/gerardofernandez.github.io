@@ -210,6 +210,16 @@ h3 {
     font-weight: 650;
 }
 
+.toc a.active,
+.toc a[aria-current="location"],
+.toc-mobile a.active,
+.toc-mobile a[aria-current="location"] {
+    border-left-color: var(--link);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 650;
+}
+
 .sidebar h2,
 .toc h2 {
     margin: 0 0 12px;
