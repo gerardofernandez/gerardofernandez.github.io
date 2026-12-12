@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Artículo de muestra sobre pruebas automatizadas como ciclos de retroalimentación en el desarrollo de software.">
+    <meta name="author" content="Gerardo Fernández">
+    <meta property="og:title" content="Pruebas como retroalimentación | Gerardo Fernández">
+    <meta property="og:description" content="Una estrategia de pruebas útil aporta señales confiables sin ralentizar cada cambio.">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+    <title>Pruebas como retroalimentación | Gerardo Fernández</title>
+    <link rel="canonical" href="https://gerardofernandez.github.io/noticias/desarrollo-de-software/pruebas-automatizadas.html">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+    <a class="brand" href="/" aria-label="Gerardo Fernández, inicio"><span class="brand-mark" aria-hidden="true">GF</span><span>Gerardo Fernández <small>Software y tecnología</small></span></a>
+    <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/acerca-de-mi.html">Acerca de mí</a><a href="/experiencia/">Experiencia</a><a href="/noticias/" aria-current="page">Noticias</a></nav>
+</header>
+<main class="page" id="contenido">
+    <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">›</span><a href="/noticias/">Noticias</a><span aria-hidden="true">›</span><a href="/noticias/desarrollo-de-software/">Desarrollo de software</a><span aria-hidden="true">›</span><span aria-current="page">Pruebas como retroalimentación</span></nav>
+    <div class="mobile-navigation"><details><summary>Explorar el sitio</summary><nav aria-label="Mapa del sitio" data-mobile-tree></nav></details></div>
+    <div class="mobile-toc"><details><summary>En esta página</summary><nav aria-label="En esta página" data-mobile-toc></nav></details></div>
+    <div class="docs-grid">
+        <aside class="sidebar" aria-label="Mapa del sitio" data-site-tree></aside>
+        <article class="doc-article">
+            <p class="eyebrow">Desarrollo de software</p>
+            <h1>Pruebas como retroalimentación</h1>
+            <p class="article-meta"><span>Artículo original de muestra</span><span>5 min de lectura</span></p>
+            <p class="sample-note"><strong>Contenido de demostración:</strong> este artículo es un ejemplo editorial, no una noticia ni un evento actual verificado.</p>
+            <p class="intro">Las pruebas automatizadas son más útiles cuando ayudan a responder una pregunta concreta con rapidez y confianza: ¿el comportamiento que nos importa sigue funcionando?</p>
+            <section id="senal">
+                <h2>Diseñar una señal útil</h2>
+                <p>Una prueba valiosa protege un comportamiento relevante y falla de forma comprensible cuando ese comportamiento cambia. Una colección grande de comprobaciones frágiles puede producir ruido y hacer que el equipo ignore señales importantes.</p>
+                <p>Por eso conviene pensar en las pruebas como parte del diseño del sistema: deben ser suficientemente claras, deterministas y fáciles de ejecutar en el flujo normal de trabajo.</p>
+            </section>
+            <section id="capas">
+                <h2>Usar distintas capas con intención</h2>
+                <p>Las pruebas unitarias pueden verificar reglas locales con rapidez. Las pruebas de integración observan cómo colaboran componentes reales. Las pruebas de extremo a extremo aportan confianza en recorridos importantes, aunque suelen tener mayor costo y más puntos de fallo externos.</p>
+                <p>No hace falta asignar porcentajes universales. La combinación depende de dónde está el riesgo y qué tan rápido puede localizarse un defecto.</p>
+            </section>
+            <section id="mantenimiento">
+                <h2>Mantenerlas cerca del trabajo</h2>
+                <ul>
+                    <li>Ejecutar comprobaciones rápidas durante el desarrollo y reservar validaciones más amplias para el flujo de integración.</li>
+                    <li>Evitar dependencias innecesarias de red, tiempo o datos compartidos.</li>
+                    <li>Investigar las pruebas inestables en lugar de normalizar sus fallos.</li>
+                    <li>Actualizar una prueba cuando cambia intencionalmente el comportamiento del producto.</li>
+                </ul>
+            </section>
+            <section id="conclusion">
+                <h2>Confianza con retroalimentación</h2>
+                <p>El propósito de automatizar no es probar todo de cualquier manera. Es detectar los errores importantes en el momento oportuno y permitir que el equipo cambie el software con una comprensión clara del riesgo.</p>
+            </section>
+            <p><a class="content-card" href="/noticias/desarrollo-de-software/"><strong>Volver a Desarrollo de software</strong><span>Explorar la categoría y sus artículos.</span></a></p>
+        </article>
+        <aside class="toc" aria-label="En esta página" data-toc></aside>
+    </div>
+</main>
+<footer class="site-footer"><span>© 2026 Gerardo Fernández</span><a href="/noticias/">Noticias y artículos</a></footer>
+</body>
+</html>
