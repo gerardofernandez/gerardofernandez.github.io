@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset
+xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+
+        <loc>
+            https://gerardofernandez.github.io/
+        </loc>
+
+    </url>
+
+    <url>
+
+        <loc>
+            https://gerardofernandez.github.io/reflexiones/
+        </loc>
+
+    </url>
+
+    <url>
+
+        <loc>
+            https://gerardofernandez.github.io/reflexiones/la-ingenieria-de-software-murio-otra-vez.html
+        </loc>
+
+    </url>
+
+    <url>
+
+        <loc>
+            https://gerardofernandez.github.io/reflexiones/php-murio-otra-vez.html
+        </loc>
+
+    </url>
+
+</urlset>
