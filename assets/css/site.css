@@ -17,7 +17,6 @@
     --header-height: 56px;
     --nav-width: 320px;
     --toc-width: 250px;
-    --reading-width: 790px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -243,7 +242,7 @@ p { max-width: 76ch; }
 
 .docs-grid {
     display: grid;
-    grid-template-columns: var(--nav-width) minmax(0, var(--reading-width)) var(--toc-width);
+    grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--toc-width);
     gap: 32px;
     align-items: start;
 }
@@ -315,10 +314,10 @@ p { max-width: 76ch; }
 .site-tree a[aria-current="page"]:hover { background: var(--selected); }
 .tree-empty { margin: 10px 8px; color: var(--muted); font-size: 14px; }
 
-.doc-article { min-width: 0; max-width: var(--reading-width); }
+.doc-article { width: 100%; min-width: 0; }
 .doc-article h1 { margin-bottom: 14px; }
 .doc-article h2 { margin-top: 42px; scroll-margin-top: 24px; }
-.doc-article p, .doc-article li { max-width: 74ch; }
+.doc-article p, .doc-article li { max-width: none; }
 .article-meta {
     display: flex;
     flex-wrap: wrap;
@@ -335,7 +334,7 @@ p { max-width: 76ch; }
 .content-card { width: 100%; text-align: left; }
 .content-card h2 { margin: 0 0 8px; font-size: 21px; }
 .login-panel {
-    max-width: 520px;
+    width: 100%;
     margin: 28px 0;
     border: 1px solid var(--border);
     background: var(--surface);
@@ -467,8 +466,6 @@ p { max-width: 76ch; }
     body.explorer-collapsed .docs-grid {
         grid-template-columns: 52px minmax(0, 1fr);
     }
-    body.explorer-collapsed .docs-grid .doc-article { max-width: none; }
-    body.explorer-collapsed .doc-article .sample-note { max-width: none; }
     body.explorer-collapsed .docs-grid > .sidebar {
         width: 52px;
         margin-left: -28px;
