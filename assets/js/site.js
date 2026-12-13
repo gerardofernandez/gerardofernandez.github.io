@@ -111,6 +111,8 @@
 
     function renderTree(sidebar) {
         sidebar.innerHTML = "";
+        var header = document.createElement("div");
+        header.className = "sidebar-header";
         var heading = document.createElement("div");
         heading.className = "sidebar-heading";
         var title = document.createElement("h2");
@@ -151,11 +153,27 @@
         empty.hidden = true;
         empty.setAttribute("aria-live", "polite");
 
+        var treeViewport = document.createElement("div");
+        treeViewport.className = "sidebar-tree-scroll";
         nav.appendChild(list);
-        sidebar.appendChild(heading);
-        sidebar.appendChild(search);
-        sidebar.appendChild(nav);
-        sidebar.appendChild(empty);
+        treeViewport.appendChild(nav);
+        treeViewport.appendChild(empty);
+        header.appendChild(heading);
+        header.appendChild(search);
+
+        var footer = document.createElement("div");
+        footer.className = "sidebar-footer";
+        var printButton = document.createElement("button");
+        printButton.className = "sidebar-download";
+        printButton.type = "button";
+        printButton.textContent = "Descargar PDF";
+        printButton.setAttribute("aria-label", "Imprimir o guardar esta página como PDF");
+        printButton.setAttribute("data-print-page", "");
+        footer.appendChild(printButton);
+
+        sidebar.appendChild(header);
+        sidebar.appendChild(treeViewport);
+        sidebar.appendChild(footer);
 
         search.addEventListener("input", function () {
             empty.hidden = filterTree(list, search.value.trim().toLocaleLowerCase());
@@ -285,6 +303,12 @@
         });
     }
 
+    function initPrintPage() {
+        document.querySelectorAll("[data-print-page]").forEach(function (button) {
+            button.addEventListener("click", function () { window.print(); });
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         if (document.documentElement.dataset.personalSiteReady === "true") return;
         document.documentElement.dataset.personalSiteReady = "true";
@@ -294,6 +318,7 @@
         initDrawer();
         initExplorerCollapse();
         initLoginDemo();
+        initPrintPage();
 
         if (document.querySelector(".doc-article section[id]")) {
             var ticking = false;
