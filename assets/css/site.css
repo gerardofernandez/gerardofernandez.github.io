@@ -328,7 +328,7 @@ p { max-width: 76ch; }
     font-size: 14px;
 }
 .site-tree, .site-tree ul, .toc ul, .mobile-toc ul { margin: 0; padding: 0; list-style: none; }
-.site-tree ul { margin: 2px 0 4px 12px; border-left: 3px solid var(--link); }
+.site-tree ul { margin: 2px 0 4px 12px; border-left: 1px solid var(--border); }
 .site-tree li, .toc li { margin: 2px 0; }
 .site-tree a, .site-tree summary {
     display: block;
@@ -339,6 +339,7 @@ p { max-width: 76ch; }
     line-height: 1.4;
 }
 .site-tree summary { cursor: pointer; font-weight: 400; }
+.site-tree details.contains-current > summary { border-left-color: var(--link); }
 .site-tree details > summary > a {
     display: inline;
     border: 0;
@@ -346,7 +347,7 @@ p { max-width: 76ch; }
     font-size: inherit;
 }
 .site-tree a[aria-current="page"] {
-    border-left-color: transparent;
+    border-left-color: var(--link);
     background: var(--selected);
     font-weight: 650;
 }

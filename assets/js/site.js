@@ -57,7 +57,9 @@
         var item = document.createElement("li");
         if (node.children) {
             var details = document.createElement("details");
-            details.open = containsCurrent(node, path);
+            var containsActivePage = containsCurrent(node, path);
+            details.open = containsActivePage;
+            if (containsActivePage) details.classList.add("contains-current");
             details.dataset.defaultOpen = details.open ? "true" : "false";
             var summary = document.createElement("summary");
             if (node.href) {
