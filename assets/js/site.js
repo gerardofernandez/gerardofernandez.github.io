@@ -329,6 +329,132 @@
         });
     }
 
+    function initMoreOptions() {
+        var entries = [
+            { type: "action", label: "Actualizar" },
+            { type: "separator" },
+            { type: "action", label: "Abrir" },
+            { type: "action", label: "Guardar" },
+            { type: "action", label: "Eliminar" },
+            { type: "action", label: "Finalizar" },
+            { type: "action", label: "Restaurar" },
+            { type: "action", label: "Cerrar" },
+            { type: "separator" },
+            { type: "action", label: "Exportar a Word" },
+            { type: "action", label: "Exportar a Excel" },
+            { type: "separator" },
+            { type: "submenu", label: "Nuevos", items: ["Nuevo artículo", "Nueva categoría"] },
+            { type: "submenu", label: "Informes", items: ["Mapa del sitio"] },
+            { type: "submenu", label: "Herramientas", items: ["Imprimir", "Copiar enlace"] }
+        ];
+        var menuIndex = 0;
+
+        document.querySelectorAll(".breadcrumbs").forEach(function (breadcrumb) {
+            menuIndex += 1;
+            var menuId = "more-options-menu-" + menuIndex;
+            var toggle = document.createElement("button");
+            toggle.className = "more-options-toggle";
+            toggle.type = "button";
+            toggle.setAttribute("aria-label", "Más opciones");
+            toggle.setAttribute("aria-controls", menuId);
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.title = "Más opciones";
+            var icon = document.createElement("span");
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = "⋮";
+            toggle.appendChild(icon);
+
+            var menu = document.createElement("div");
+            menu.className = "more-options-menu";
+            menu.id = menuId;
+            menu.hidden = true;
+            menu.setAttribute("aria-label", "Más opciones");
+
+            function appendAction(label, parent) {
+                var item = document.createElement("span");
+                item.className = "more-menu-item";
+                item.textContent = label;
+                item.setAttribute("aria-disabled", "true");
+                parent.appendChild(item);
+            }
+
+            entries.forEach(function (entry, entryIndex) {
+                if (entry.type === "separator") {
+                    var separator = document.createElement("hr");
+                    separator.className = "more-menu-separator";
+                    separator.setAttribute("aria-hidden", "true");
+                    menu.appendChild(separator);
+                    return;
+                }
+
+                if (entry.type === "action") {
+                    appendAction(entry.label, menu);
+                    return;
+                }
+
+                var submenuId = menuId + "-submenu-" + entryIndex;
+                var submenu = document.createElement("div");
+                submenu.className = "more-menu-submenu";
+                var submenuToggle = document.createElement("button");
+                submenuToggle.className = "more-menu-submenu-toggle";
+                submenuToggle.type = "button";
+                submenuToggle.setAttribute("aria-expanded", "false");
+                submenuToggle.setAttribute("aria-controls", submenuId);
+                var submenuLabel = document.createElement("span");
+                submenuLabel.textContent = entry.label;
+                var chevron = document.createElement("span");
+                chevron.setAttribute("aria-hidden", "true");
+                chevron.textContent = "⌄";
+                submenuToggle.appendChild(submenuLabel);
+                submenuToggle.appendChild(chevron);
+
+                var submenuItems = document.createElement("div");
+                submenuItems.className = "more-menu-submenu-items";
+                submenuItems.id = submenuId;
+                submenuItems.hidden = true;
+                entry.items.forEach(function (label) { appendAction(label, submenuItems); });
+                submenuToggle.addEventListener("click", function () {
+                    var expanded = submenuToggle.getAttribute("aria-expanded") !== "true";
+                    submenuToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+                    submenuItems.hidden = !expanded;
+                });
+
+                submenu.appendChild(submenuToggle);
+                submenu.appendChild(submenuItems);
+                menu.appendChild(submenu);
+            });
+
+            function setMenuOpen(open) {
+                menu.hidden = !open;
+                toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                if (!open) {
+                    menu.querySelectorAll(".more-menu-submenu-toggle").forEach(function (submenuToggle) {
+                        submenuToggle.setAttribute("aria-expanded", "false");
+                    });
+                    menu.querySelectorAll(".more-menu-submenu-items").forEach(function (submenuItems) {
+                        submenuItems.hidden = true;
+                    });
+                }
+            }
+
+            toggle.addEventListener("click", function () {
+                setMenuOpen(menu.hidden);
+            });
+            document.addEventListener("click", function (event) {
+                if (!breadcrumb.contains(event.target)) setMenuOpen(false);
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && !menu.hidden) {
+                    setMenuOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            breadcrumb.appendChild(toggle);
+            breadcrumb.appendChild(menu);
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         if (document.documentElement.dataset.personalSiteReady === "true") return;
         document.documentElement.dataset.personalSiteReady = "true";
@@ -337,6 +463,7 @@
         initHomeSearch();
         initDrawer();
         initExplorerCollapse();
+        initMoreOptions();
         initLoginDemo();
         initPrintPage();
 

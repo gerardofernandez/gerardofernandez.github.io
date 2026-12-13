@@ -125,6 +125,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     white-space: nowrap;
 }
 .breadcrumbs {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -135,6 +137,71 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     font-size: 14px;
 }
 .breadcrumbs a { color: var(--muted); }
+.more-options-toggle {
+    display: inline-grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    margin-left: auto;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--link);
+    cursor: pointer;
+    font: inherit;
+    font-size: 24px;
+    line-height: 1;
+}
+.more-options-toggle:hover, .more-options-toggle[aria-expanded="true"] {
+    border-color: var(--border);
+    background: var(--sidebar);
+}
+.more-options-menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    right: 0;
+    display: flex;
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(80vh, 640px);
+    flex-direction: column;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    background: var(--sidebar);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+    padding: 8px;
+    color: var(--text);
+}
+.more-menu-item, .more-menu-submenu-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 38px;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    background: transparent;
+    padding: 7px 10px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+}
+.more-menu-item[aria-disabled="true"] { cursor: default; }
+.more-menu-submenu-toggle { cursor: pointer; }
+.more-menu-submenu-toggle:hover { background: var(--surface-hover); }
+.more-menu-submenu-toggle span { color: var(--muted); }
+.more-menu-submenu-items {
+    margin: 0 0 4px 12px;
+    border-left: 1px solid var(--border);
+    padding-left: 8px;
+}
+.more-menu-separator {
+    height: 1px;
+    flex: 0 0 1px;
+    margin: 6px 4px;
+    border: 0;
+    background: var(--border);
+}
 
 h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; }
 h1 { margin: 0 0 16px; font-size: clamp(36px, 4vw, 48px); font-weight: 400; }
