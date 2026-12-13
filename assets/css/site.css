@@ -16,7 +16,6 @@
     --button-primary-text: #ffffff;
     --header-height: 56px;
     --nav-width: 320px;
-    --toc-width: 250px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -242,7 +241,7 @@ p { max-width: 76ch; }
 
 .docs-grid {
     display: grid;
-    grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--toc-width);
+    grid-template-columns: minmax(240px, 22fr) minmax(0, 58fr) minmax(220px, 20fr);
     gap: 32px;
     align-items: start;
 }
@@ -482,7 +481,7 @@ p { max-width: 76ch; }
 }
 @media (min-width: 1251px) {
     body.explorer-collapsed .docs-grid:not(.no-toc) {
-        grid-template-columns: 52px minmax(0, 1fr) var(--toc-width);
+        grid-template-columns: 52px minmax(0, 58fr) minmax(220px, 20fr);
     }
 }
 @media (max-width: 760px) {
