@@ -337,7 +337,7 @@ p { max-width: 76ch; }
     bottom: 0;
     left: 0;
     width: 3px;
-    background: var(--link);
+    background: var(--selected);
     content: "";
     pointer-events: none;
 }
