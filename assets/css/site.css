@@ -256,6 +256,7 @@ p { max-width: 76ch; }
 .sidebar, .toc {
     position: sticky;
     top: 18px;
+    width: var(--side-panel-width);
     max-height: calc(100vh - 36px);
     overflow-y: auto;
 }
