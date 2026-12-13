@@ -279,6 +279,7 @@ p { max-width: 76ch; }
 }
 .sidebar h2, .toc h2 { margin: 0 0 14px; font-size: 16px; letter-spacing: 0; }
 .sidebar-heading { display: flex; align-items: center; justify-content: space-between; }
+.sidebar-heading h2 { margin: 0; }
 .sidebar-footer {
     margin-top: 12px;
     border-top: 1px solid var(--border);
@@ -301,6 +302,7 @@ p { max-width: 76ch; }
 .sidebar-download::before { content: "↓"; font-size: 20px; line-height: 1; }
 .sidebar-download:hover { color: var(--link); }
 .explorer-toggle {
+    flex: 0 0 34px;
     width: 34px;
     height: 34px;
     place-items: center;
@@ -326,7 +328,7 @@ p { max-width: 76ch; }
     font-size: 14px;
 }
 .site-tree, .site-tree ul, .toc ul, .mobile-toc ul { margin: 0; padding: 0; list-style: none; }
-.site-tree ul { margin: 2px 0 4px 12px; border-left: 1px solid var(--border); }
+.site-tree ul { margin: 2px 0 4px 12px; border-left: 3px solid var(--link); }
 .site-tree li, .toc li { margin: 2px 0; }
 .site-tree a, .site-tree summary {
     display: block;
@@ -336,7 +338,7 @@ p { max-width: 76ch; }
     font-size: 15px;
     line-height: 1.4;
 }
-.site-tree summary { cursor: pointer; font-weight: 600; }
+.site-tree summary { cursor: pointer; font-weight: 400; }
 .site-tree details > summary > a {
     display: inline;
     border: 0;
