@@ -15,7 +15,6 @@
     --button-primary-hover: #004e8c;
     --button-primary-text: #ffffff;
     --header-height: 56px;
-    --nav-width: 320px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -241,11 +240,14 @@ p { max-width: 76ch; }
 
 .docs-grid {
     display: grid;
-    grid-template-columns: minmax(240px, 22fr) minmax(0, 58fr) minmax(220px, 20fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
     gap: 32px;
     align-items: start;
 }
-.docs-grid.no-toc { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
+/* Keep the explorer track consistent when the right-hand panel is absent. */
+.docs-grid.no-toc {
+    grid-template-columns: minmax(0, calc(25% - 16px)) minmax(0, 1fr);
+}
 .sidebar, .toc {
     position: sticky;
     top: 18px;
@@ -442,8 +444,9 @@ p { max-width: 76ch; }
 }
 
 @media (max-width: 1250px) {
-    :root { --nav-width: 280px; }
-    .docs-grid { grid-template-columns: var(--nav-width) minmax(0, 1fr); }
+    .docs-grid, .docs-grid.no-toc {
+        grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+    }
     .docs-grid .toc { display: none; }
     .mobile-toc { display: block; margin: 24px 0; }
     .mobile-toc h2 { margin: 0 0 8px; font-size: 17px; }
@@ -481,7 +484,7 @@ p { max-width: 76ch; }
 }
 @media (min-width: 1251px) {
     body.explorer-collapsed .docs-grid:not(.no-toc) {
-        grid-template-columns: 52px minmax(0, 58fr) minmax(220px, 20fr);
+        grid-template-columns: 52px minmax(0, 2fr) minmax(0, 1fr);
     }
 }
 @media (max-width: 760px) {
