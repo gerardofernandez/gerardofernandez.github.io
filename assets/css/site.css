@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     gap: 12px;
     padding: 6px 28px;
     border-bottom: 1px solid var(--border);
-    background: var(--page);
+    background: var(--sidebar);
 }
 .brand {
     display: inline-flex;
@@ -118,7 +118,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     margin: -22px -28px 22px;
     padding: 12px 28px;
     border-bottom: 1px solid var(--border);
-    background: var(--page);
+    background: var(--sidebar);
     color: var(--muted);
     font-size: 14px;
 }
