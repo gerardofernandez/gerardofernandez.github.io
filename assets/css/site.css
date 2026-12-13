@@ -14,6 +14,7 @@
     --button-primary: #0067b8;
     --button-primary-hover: #004e8c;
     --button-primary-text: #ffffff;
+    --font-family-semibold: "Segoe UI Semibold", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --header-height: 56px;
     --side-panel-width: 286px;
     --sidebar-bleed: 28px;
@@ -76,7 +77,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     display: inline-flex;
     align-items: center;
     color: var(--text);
-    font-weight: 650;
+    font-weight: 400;
     white-space: nowrap;
     text-decoration: none;
 }
@@ -96,7 +97,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     margin-left: auto;
     color: var(--link);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 400;
     white-space: nowrap;
 }
 .account-link:hover { color: var(--link); }
@@ -124,15 +125,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .breadcrumbs a { color: var(--muted); }
 
 h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; }
-h1 { margin: 0 0 16px; font-size: clamp(36px, 4vw, 48px); font-weight: 650; }
-h2 { margin: 40px 0 14px; font-size: 30px; font-weight: 650; }
-h3 { margin: 0 0 10px; font-size: 22px; font-weight: 650; }
+h1 { margin: 0 0 16px; font-size: clamp(36px, 4vw, 48px); font-weight: 400; }
+h2 { margin: 40px 0 14px; font-size: 30px; font-weight: 400; }
+h3 { margin: 0 0 10px; font-size: 22px; font-weight: 400; }
 p { max-width: 76ch; }
 .eyebrow, .card-kicker {
     margin: 0 0 8px;
     color: var(--muted);
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 400;
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -160,7 +161,7 @@ p { max-width: 76ch; }
     background: var(--button-primary);
     color: var(--button-primary-text);
     padding: 12px 20px;
-    font-weight: 650;
+    font-weight: 400;
 }
 .primary-link:hover {
     border-color: var(--button-primary-hover);
@@ -215,9 +216,9 @@ p { max-width: 76ch; }
     margin-bottom: 18px;
     color: var(--link);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 400;
 }
-.card-link { margin-top: auto; padding-top: 12px; font-weight: 650; }
+.card-link { margin-top: auto; padding-top: 12px; font-weight: 400; }
 .feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .feature-link {
     display: flex;
@@ -296,7 +297,7 @@ p { max-width: 76ch; }
     color: var(--text);
     cursor: pointer;
     font: inherit;
-    font-weight: 600;
+    font-weight: 400;
     text-align: left;
 }
 .sidebar-download::before { content: "↓"; font-size: 20px; line-height: 1; }
@@ -359,7 +360,7 @@ p { max-width: 76ch; }
 .site-tree a[aria-current="page"] {
     border-left-color: var(--link);
     background: var(--selected);
-    font-weight: 650;
+    font-weight: 400;
 }
 .site-tree a:hover, .site-tree summary:hover { background: var(--surface-hover); text-decoration: none; }
 .site-tree a[aria-current="page"]:hover { background: var(--selected); }
@@ -393,7 +394,7 @@ p { max-width: 76ch; }
 }
 .login-panel h2 { margin: 0 0 20px; font-size: 22px; }
 .login-form { display: grid; gap: 18px; }
-.login-field { display: grid; gap: 6px; font-weight: 600; }
+.login-field { display: grid; gap: 6px; font-weight: 400; }
 .login-field input {
     width: 100%;
     min-height: 44px;
@@ -403,6 +404,7 @@ p { max-width: 76ch; }
     color: var(--text);
     padding: 8px 10px;
     font: inherit;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
 }
 .login-options {
@@ -423,7 +425,7 @@ p { max-width: 76ch; }
     color: var(--button-primary-text);
     cursor: pointer;
     font: inherit;
-    font-weight: 650;
+    font-weight: 400;
 }
 .login-submit:hover {
     border-color: var(--button-primary-hover);
@@ -450,8 +452,16 @@ p { max-width: 76ch; }
 .toc a[aria-current="location"] {
     border-left-color: var(--link);
     color: var(--text);
-    font-weight: 650;
+    font-weight: 400;
 }
+
+h1, h2, h3, strong, b, th,
+.brand, .account-link, .eyebrow, .card-kicker, .primary-link, .card-icon, .card-link,
+.sidebar-download, .site-tree a[aria-current="page"], .login-field, .login-submit,
+.toc a[aria-current="location"] {
+    font-family: var(--font-family-semibold);
+}
+strong, b, th { font-weight: 400; }
 .article-pagination {
     display: grid;
     grid-template-columns: 1fr 1fr;
