@@ -15,6 +15,8 @@
     --button-primary-hover: #004e8c;
     --button-primary-text: #ffffff;
     --header-height: 56px;
+    --side-panel-width: 286px;
+    --sidebar-bleed: 28px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -240,13 +242,16 @@ p { max-width: 76ch; }
 
 .docs-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns:
+        calc(var(--side-panel-width) - var(--sidebar-bleed))
+        minmax(0, 1fr)
+        var(--side-panel-width);
     gap: 32px;
     align-items: start;
 }
 /* Keep the explorer track consistent when the right-hand panel is absent. */
 .docs-grid.no-toc {
-    grid-template-columns: minmax(0, calc(25% - 16px)) minmax(0, 1fr);
+    grid-template-columns: calc(var(--side-panel-width) - var(--sidebar-bleed)) minmax(0, 1fr);
 }
 .sidebar, .toc {
     position: sticky;
@@ -256,7 +261,7 @@ p { max-width: 76ch; }
 }
 .sidebar {
     min-height: calc(100vh - 36px);
-    margin: -22px 0 -22px -28px;
+    margin: -22px 0 -22px calc(0px - var(--sidebar-bleed));
     border-right: 1px solid var(--border);
     background: var(--sidebar);
     padding: 24px 18px 24px 30px;
@@ -445,7 +450,7 @@ p { max-width: 76ch; }
 
 @media (max-width: 1250px) {
     .docs-grid, .docs-grid.no-toc {
-        grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+        grid-template-columns: calc(var(--side-panel-width) - var(--sidebar-bleed)) minmax(0, 1fr);
     }
     .docs-grid .toc { display: none; }
     .mobile-toc { display: block; margin: 24px 0; }
@@ -470,7 +475,7 @@ p { max-width: 76ch; }
     }
     body.explorer-collapsed .docs-grid > .sidebar {
         width: 52px;
-        margin-left: -28px;
+        margin-left: calc(0px - var(--sidebar-bleed));
         overflow: hidden;
         padding: 18px 8px;
     }
@@ -484,7 +489,7 @@ p { max-width: 76ch; }
 }
 @media (min-width: 1251px) {
     body.explorer-collapsed .docs-grid:not(.no-toc) {
-        grid-template-columns: 52px minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-columns: 52px minmax(0, 1fr) var(--side-panel-width);
     }
 }
 @media (max-width: 760px) {
