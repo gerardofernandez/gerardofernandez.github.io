@@ -328,8 +328,19 @@ p { max-width: 76ch; }
     font-size: 14px;
 }
 .site-tree, .site-tree ul, .toc ul, .mobile-toc ul { margin: 0; padding: 0; list-style: none; }
-.site-tree ul { margin: 2px 0 4px 12px; border-left: 1px solid var(--border); }
+.site-tree, .site-tree ul { position: relative; }
+.site-tree ul { margin: 2px 0 4px 12px; }
 .site-tree li, .toc li { margin: 2px 0; }
+.site-tree li.current-branch::before {
+    position: absolute;
+    top: var(--current-branch-start, 0);
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--link);
+    content: "";
+    pointer-events: none;
+}
 .site-tree a, .site-tree summary {
     display: block;
     border-left: 3px solid transparent;
@@ -339,7 +350,6 @@ p { max-width: 76ch; }
     line-height: 1.4;
 }
 .site-tree summary { cursor: pointer; font-weight: 400; }
-.site-tree details.contains-current > summary { border-left-color: var(--link); }
 .site-tree details > summary > a {
     display: inline;
     border: 0;

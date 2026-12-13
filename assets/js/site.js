@@ -53,13 +53,21 @@
         });
     }
 
+    function updateCurrentBranchLines(sidebar) {
+        sidebar.querySelectorAll(".site-tree li.current-branch").forEach(function (item) {
+            var list = item.parentElement;
+            var offset = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
+            item.style.setProperty("--current-branch-start", offset + "px");
+        });
+    }
+
     function buildTreeNode(node, path) {
         var item = document.createElement("li");
         if (node.children) {
             var details = document.createElement("details");
             var containsActivePage = containsCurrent(node, path);
             details.open = containsActivePage;
-            if (containsActivePage) details.classList.add("contains-current");
+            if (containsActivePage) item.classList.add("current-branch");
             details.dataset.defaultOpen = details.open ? "true" : "false";
             var summary = document.createElement("summary");
             if (node.href) {
@@ -177,8 +185,15 @@
         sidebar.appendChild(treeViewport);
         sidebar.appendChild(footer);
 
+        updateCurrentBranchLines(sidebar);
+        sidebar.addEventListener("toggle", function (event) {
+            if (event.target && event.target.tagName === "DETAILS") updateCurrentBranchLines(sidebar);
+        }, true);
+        window.addEventListener("resize", function () { updateCurrentBranchLines(sidebar); });
+
         search.addEventListener("input", function () {
             empty.hidden = filterTree(list, search.value.trim().toLocaleLowerCase());
+            updateCurrentBranchLines(sidebar);
         });
 
     }
@@ -261,8 +276,10 @@
             backdrop.hidden = !open;
             toggle.setAttribute("aria-expanded", open ? "true" : "false");
             toggle.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
-            if (open) sidebar.querySelector(".sidebar-search").focus();
-            else toggle.focus();
+            if (open) {
+                updateCurrentBranchLines(sidebar);
+                sidebar.querySelector(".sidebar-search").focus();
+            } else toggle.focus();
         }
 
         toggle.addEventListener("click", function () {
@@ -288,6 +305,7 @@
             toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
             toggle.setAttribute("aria-label", expanded ? "Contraer panel de exploración" : "Expandir panel de exploración");
             toggle.textContent = expanded ? "«" : "»";
+            updateCurrentBranchLines(sidebar);
         });
     }
 
