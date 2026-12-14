@@ -14,6 +14,21 @@
     --button-primary: #0067b8;
     --button-primary-hover: #004e8c;
     --button-primary-text: #ffffff;
+    --notice-warning-bg: #fff4ce;
+    --notice-warning-text: #3b2f00;
+    --notice-warning-border: #b88600;
+    --notice-error-bg: #fde7e9;
+    --notice-error-text: #5c1118;
+    --notice-error-border: #c42b32;
+    --notice-important-bg: #f3e8ff;
+    --notice-important-text: #3f1d63;
+    --notice-important-border: #7040a0;
+    --notice-query-bg: #e8f3fc;
+    --notice-query-text: #123c5a;
+    --notice-query-border: #0067b8;
+    --notice-question-bg: #e6f4ea;
+    --notice-question-text: #173d22;
+    --notice-question-border: #107c10;
     --font-family-semibold: "Segoe UI Semibold", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --header-height: 56px;
     --side-panel-width: 286px;
@@ -33,6 +48,21 @@
         --link: #75baf2;
         --link-hover: #a4d4fa;
         --focus: #8cc8f7;
+        --notice-warning-bg: #3a3218;
+        --notice-warning-text: #f8eab0;
+        --notice-warning-border: #f2c811;
+        --notice-error-bg: #3b2022;
+        --notice-error-text: #ffb8bc;
+        --notice-error-border: #f1707a;
+        --notice-important-bg: #302339;
+        --notice-important-text: #e6c9ff;
+        --notice-important-border: #b69cff;
+        --notice-query-bg: #172d3d;
+        --notice-query-text: #b7dcf8;
+        --notice-query-border: #75baf2;
+        --notice-question-bg: #1d3326;
+        --notice-question-text: #bde8c5;
+        --notice-question-border: #54b054;
     }
 }
 
@@ -124,6 +154,95 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     color: var(--text);
     white-space: nowrap;
 }
+.notification-bar { display: grid; }
+.notification-bar-general {
+    gap: 2px;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    padding: 6px 28px;
+}
+.notification-bar-specific {
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 28px;
+}
+.notification-ribbon {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-left: 4px solid transparent;
+    padding: 9px 12px;
+}
+.notification-general {
+    border-left: 0;
+    padding: 5px 0;
+}
+.notification-warning {
+    border-left-color: var(--notice-warning-border);
+    background: var(--notice-warning-bg);
+    color: var(--notice-warning-text);
+}
+.notification-error {
+    border-left-color: var(--notice-error-border);
+    background: var(--notice-error-bg);
+    color: var(--notice-error-text);
+}
+.notification-important {
+    border-left-color: var(--notice-important-border);
+    background: var(--notice-important-bg);
+    color: var(--notice-important-text);
+}
+.notification-query {
+    border-left-color: var(--notice-query-border);
+    background: var(--notice-query-bg);
+    color: var(--notice-query-text);
+}
+.notification-question {
+    border-left-color: var(--notice-question-border);
+    background: var(--notice-question-bg);
+    color: var(--notice-question-text);
+}
+.notification-message {
+    min-width: 0;
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+}
+.notification-close {
+    display: inline-grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 24px;
+    line-height: 1;
+}
+.notification-close:hover { border-color: currentColor; }
+.notification-responses {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.notification-response {
+    min-height: 34px;
+    border: 1px solid currentColor;
+    background: var(--page);
+    padding: 6px 12px;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+}
+.notification-response:hover { background: var(--surface-hover); }
 .history-control { position: relative; }
 .history-button-group {
     display: inline-flex;
@@ -715,6 +834,9 @@ strong, b, th { font-weight: 400; }
     .menu-icon::after { top: 6px; }
     .account-link { font-size: 12px; }
     .portal, .page { padding: 18px 16px 42px; }
+    .notification-bar-general, .notification-bar-specific { padding-right: 16px; padding-left: 16px; }
+    .notification-ribbon { align-items: flex-start; gap: 10px; }
+    .notification-responses { justify-content: flex-end; }
     .site-shortcuts { gap: 4px 20px; padding: 12px 16px; }
     .page-toolbar { margin-bottom: 18px; }
     .portal-hero { margin: 24px 0 44px; text-align: left; }

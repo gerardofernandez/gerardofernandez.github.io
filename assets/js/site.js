@@ -264,6 +264,104 @@
         });
     }
 
+    function initNotifications() {
+        var generalMessages = [
+            "Esta es una cinta de notificación general de demostración para todo el sitio.",
+            "El contenido y las acciones del sitio se encuentran en revisión."
+        ];
+        var specificMessages = [
+            { type: "warning", label: "Advertencia", message: "Revisa los datos de ejemplo antes de utilizarlos." },
+            { type: "error", label: "Error", message: "No se pudo completar la operación de demostración." },
+            { type: "important", label: "Importante", message: "Este sitio no almacena ni envía los datos de sus formularios." },
+            { type: "query", label: "Consulta", message: "¿Deseas continuar con esta operación de demostración?", responses: ["Aceptar", "Cancelar"] },
+            { type: "question", label: "Pregunta", message: "¿Te resultó útil esta página?", responses: ["Sí", "No", "Cancelar"] }
+        ];
+        var responseStatus = document.createElement("div");
+        responseStatus.className = "visually-hidden";
+        responseStatus.setAttribute("role", "status");
+        responseStatus.setAttribute("aria-live", "polite");
+        document.body.appendChild(responseStatus);
+
+        function createBar(className, label) {
+            var bar = document.createElement("section");
+            bar.className = className;
+            bar.setAttribute("aria-label", label);
+            return bar;
+        }
+
+        function createCloseButton(notification) {
+            var close = document.createElement("button");
+            close.className = "notification-close";
+            close.type = "button";
+            close.setAttribute("aria-label", "Cerrar notificación");
+            close.textContent = "×";
+            close.addEventListener("click", function () {
+                var bar = notification.parentElement;
+                notification.remove();
+                if (bar && !bar.children.length) bar.hidden = true;
+            });
+            return close;
+        }
+
+        var generalBar = createBar("notification-bar notification-bar-general", "Barra de notificaciones generales");
+        generalMessages.forEach(function (message, index) {
+            var notification = document.createElement("div");
+            notification.className = "notification-ribbon notification-general";
+            notification.setAttribute("role", "status");
+            var text = document.createElement("p");
+            text.className = "notification-message";
+            var label = document.createElement("strong");
+            label.textContent = "Aviso general " + (index + 1) + ": ";
+            text.appendChild(label);
+            text.appendChild(document.createTextNode(message));
+            notification.appendChild(text);
+            notification.appendChild(createCloseButton(notification));
+            generalBar.appendChild(notification);
+        });
+
+        var specificBar = createBar("notification-bar notification-bar-specific", "Barra de notificaciones específicas");
+        specificMessages.forEach(function (entry) {
+            var notification = document.createElement("div");
+            notification.className = "notification-ribbon notification-" + entry.type;
+            notification.setAttribute("role", entry.type === "error" ? "alert" : "group");
+            notification.setAttribute("aria-label", entry.label);
+            var text = document.createElement("p");
+            text.className = "notification-message";
+            var label = document.createElement("strong");
+            label.textContent = entry.label + ": ";
+            text.appendChild(label);
+            text.appendChild(document.createTextNode(entry.message));
+            notification.appendChild(text);
+
+            if (entry.responses) {
+                var responseGroup = document.createElement("div");
+                responseGroup.className = "notification-responses";
+                entry.responses.forEach(function (response) {
+                    var button = document.createElement("button");
+                    button.className = "notification-response";
+                    button.type = "button";
+                    button.textContent = response;
+                    button.addEventListener("click", function () {
+                        var bar = notification.parentElement;
+                        responseStatus.textContent = entry.label + ": " + response;
+                        notification.remove();
+                        if (bar && !bar.children.length) bar.hidden = true;
+                    });
+                    responseGroup.appendChild(button);
+                });
+                notification.appendChild(responseGroup);
+            } else {
+                notification.appendChild(createCloseButton(notification));
+            }
+            specificBar.appendChild(notification);
+        });
+
+        var header = document.querySelector(".site-header");
+        var shortcuts = document.querySelector(".site-shortcuts");
+        if (header) header.parentNode.insertBefore(generalBar, header);
+        if (shortcuts) shortcuts.parentNode.insertBefore(specificBar, shortcuts.nextSibling);
+    }
+
     function initNavigationHistory() {
         var storageKey = "personal-site-navigation-history";
         var cursorKey = "personal-site-navigation-history-cursor";
@@ -591,6 +689,7 @@
         document.querySelectorAll("[data-site-tree]").forEach(renderTree);
         document.querySelectorAll("[data-toc]").forEach(renderToc);
         initHomeSearch();
+        initNotifications();
         initNavigationHistory();
         initDrawer();
         initExplorerCollapse();
