@@ -264,6 +264,133 @@
         });
     }
 
+    function initNavigationHistory() {
+        var storageKey = "personal-site-navigation-history";
+        var cursorKey = "personal-site-navigation-history-cursor";
+        var path = currentPath();
+        var heading = document.querySelector("h1");
+        var pageTitle = heading ? heading.textContent.trim() : document.title;
+        if (path.endsWith("/index.html")) path = path.slice(0, -"index.html".length);
+
+        var records = [];
+        var storedRecords = sessionStorage.getItem(storageKey);
+        if (storedRecords) {
+            try {
+                records = JSON.parse(storedRecords);
+            } catch (error) {
+                sessionStorage.removeItem(storageKey);
+            }
+        }
+        if (!Array.isArray(records)) records = [];
+        records = records.filter(function (record) {
+            return record && typeof record.path === "string" && typeof record.title === "string";
+        });
+
+        var cursor = Number(sessionStorage.getItem(cursorKey));
+        if (!Number.isInteger(cursor) || cursor < 0 || cursor >= records.length) cursor = records.length - 1;
+        if (!records.length) {
+            cursor = -1;
+        } else if (records[cursor].path !== path) {
+            records = records.slice(0, cursor + 1);
+        }
+
+        if (cursor < 0 || !records[cursor] || records[cursor].path !== path) {
+            records.push({
+                path: path,
+                title: pageTitle
+            });
+            cursor = records.length - 1;
+        } else {
+            records[cursor].title = pageTitle;
+        }
+
+        function saveHistory() {
+            sessionStorage.setItem(storageKey, JSON.stringify(records));
+            sessionStorage.setItem(cursorKey, String(cursor));
+        }
+
+        saveHistory();
+
+        document.querySelectorAll("[data-navigation-history]").forEach(function (container, containerIndex) {
+            container.className = "history-control";
+            var group = document.createElement("div");
+            group.className = "history-button-group";
+            var backButton = document.createElement("button");
+            backButton.className = "history-back";
+            backButton.type = "button";
+            backButton.textContent = "Atrás";
+            backButton.disabled = cursor <= 0;
+            backButton.setAttribute("aria-label", "Ir a la página anterior");
+            var toggle = document.createElement("button");
+            toggle.className = "history-toggle";
+            toggle.type = "button";
+            toggle.textContent = "▼";
+            toggle.title = "Mostrar páginas anteriores";
+            toggle.setAttribute("aria-label", "Mostrar páginas anteriores");
+            toggle.setAttribute("aria-expanded", "false");
+            var listId = "navigation-history-" + (containerIndex + 1);
+            toggle.setAttribute("aria-controls", listId);
+
+            var list = document.createElement("div");
+            list.className = "history-list";
+            list.id = listId;
+            list.hidden = true;
+            list.setAttribute("role", "group");
+            list.setAttribute("aria-label", "Páginas abiertas anteriormente");
+
+            records.slice(0, cursor).reverse().forEach(function (record, reverseIndex) {
+                var recordIndex = cursor - reverseIndex - 1;
+                var link = document.createElement("a");
+                link.className = "history-link";
+                link.href = record.path;
+                link.textContent = record.title;
+                link.title = record.title;
+                link.addEventListener("click", function () {
+                    cursor = recordIndex;
+                    saveHistory();
+                });
+                list.appendChild(link);
+            });
+
+            if (cursor <= 0) {
+                var empty = document.createElement("span");
+                empty.className = "history-empty";
+                empty.textContent = "No hay páginas anteriores";
+                list.appendChild(empty);
+            }
+
+            backButton.addEventListener("click", function () {
+                if (cursor <= 0) return;
+                cursor -= 1;
+                saveHistory();
+                window.location.href = records[cursor].path;
+            });
+            toggle.addEventListener("click", function () {
+                var expanded = toggle.getAttribute("aria-expanded") !== "true";
+                toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+                list.hidden = !expanded;
+            });
+            document.addEventListener("click", function (event) {
+                if (!container.contains(event.target)) {
+                    toggle.setAttribute("aria-expanded", "false");
+                    list.hidden = true;
+                }
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && !list.hidden) {
+                    toggle.setAttribute("aria-expanded", "false");
+                    list.hidden = true;
+                    toggle.focus();
+                }
+            });
+
+            group.appendChild(backButton);
+            group.appendChild(toggle);
+            container.appendChild(group);
+            container.appendChild(list);
+        });
+    }
+
     function initDrawer() {
         var toggle = document.querySelector("[data-drawer-toggle]");
         var sidebar = document.querySelector("[data-site-tree]");
@@ -464,6 +591,7 @@
         document.querySelectorAll("[data-site-tree]").forEach(renderTree);
         document.querySelectorAll("[data-toc]").forEach(renderToc);
         initHomeSearch();
+        initNavigationHistory();
         initDrawer();
         initExplorerCollapse();
         initPageToolbar();

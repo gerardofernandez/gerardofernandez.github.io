@@ -124,6 +124,56 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     color: var(--text);
     white-space: nowrap;
 }
+.history-control { position: relative; }
+.history-button-group {
+    display: inline-flex;
+    min-height: 36px;
+    border: 1px solid var(--border);
+    background: var(--page);
+}
+.history-back, .history-toggle {
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+}
+.history-back { padding: 6px 12px; }
+.history-toggle {
+    border-left: 1px solid var(--border);
+    padding: 6px 9px;
+    font-size: 11px;
+}
+.history-back:not(:disabled):hover, .history-toggle:hover,
+.history-toggle[aria-expanded="true"] { background: var(--surface-hover); }
+.history-back:disabled { color: var(--muted); cursor: not-allowed; }
+.history-list {
+    position: absolute;
+    z-index: 31;
+    top: calc(100% + 6px);
+    left: 0;
+    display: flex;
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(70vh, 480px);
+    flex-direction: column;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    background: var(--sidebar);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+    padding: 6px;
+}
+.history-link, .history-empty {
+    display: block;
+    min-height: 36px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+.history-link:hover { background: var(--surface-hover); text-decoration: none; }
+.history-empty { color: var(--muted); }
 .page-toolbar {
     position: relative;
     z-index: 2;
