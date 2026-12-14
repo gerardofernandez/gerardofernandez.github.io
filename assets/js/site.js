@@ -329,129 +329,132 @@
         });
     }
 
-    function initMoreOptions() {
-        var entries = [
-            { type: "action", label: "Actualizar" },
+    function initPageToolbar() {
+        var menuItems = [
+            { label: "Inicio", href: "/" },
+            { label: "Acerca de mí", href: "/acerca-de-mi.html" },
+            { label: "Mi experiencia laboral", href: "/experiencia/" },
+            { label: "Sesión de usuario", href: "/iniciar-sesion.html" },
             { type: "separator" },
-            { type: "action", label: "Abrir" },
-            { type: "action", label: "Guardar" },
-            { type: "action", label: "Eliminar" },
-            { type: "action", label: "Finalizar" },
-            { type: "action", label: "Restaurar" },
-            { type: "action", label: "Cerrar" },
-            { type: "separator" },
-            { type: "action", label: "Exportar a Word" },
-            { type: "action", label: "Exportar a Excel" },
-            { type: "separator" },
-            { type: "submenu", label: "Nuevos", items: ["Nuevo artículo", "Nueva categoría"] },
-            { type: "submenu", label: "Informes", items: ["Mapa del sitio"] },
-            { type: "submenu", label: "Herramientas", items: ["Imprimir", "Copiar enlace"] }
+            { label: "Noticias", href: "/noticias/" },
+            { label: "Ingeniería de software", href: "/noticias/ingenieria-de-software/" },
+            { label: "Los cambios pequeños también son una estrategia", href: "/noticias/ingenieria-de-software/evolucion-del-software.html" },
+            { label: "Arquitectura de software", href: "/noticias/arquitectura-de-software/" },
+            { label: "Decisiones de arquitectura que se pueden revisar", href: "/noticias/arquitectura-de-software/decisiones-de-arquitectura.html" },
+            { label: "Desarrollo de software", href: "/noticias/desarrollo-de-software/" },
+            { label: "Pruebas como retroalimentación", href: "/noticias/desarrollo-de-software/pruebas-automatizadas.html" }
         ];
-        var menuIndex = 0;
+        var dropdownItems = [
+            { label: "Nuevo", items: ["Nuevo artículo", "Nueva categoría"] },
+            { label: "Informe", items: ["Mapa del sitio"] },
+            { label: "Herramienta", items: ["Imprimir", "Copiar enlace"] }
+        ];
+        var toolbarIndex = 0;
 
-        document.querySelectorAll(".breadcrumbs").forEach(function (breadcrumb) {
-            menuIndex += 1;
-            var menuId = "more-options-menu-" + menuIndex;
-            var toggle = document.createElement("button");
-            toggle.className = "more-options-toggle";
-            toggle.type = "button";
-            toggle.setAttribute("aria-label", "Más opciones");
-            toggle.setAttribute("aria-controls", menuId);
-            toggle.setAttribute("aria-expanded", "false");
-            toggle.title = "Más opciones";
-            var icon = document.createElement("span");
-            icon.setAttribute("aria-hidden", "true");
-            icon.textContent = "⋮";
-            toggle.appendChild(icon);
+        document.querySelectorAll("[data-page-toolbar]").forEach(function (toolbar) {
+            toolbarIndex += 1;
+            var dropdownIndex = 0;
 
-            var menu = document.createElement("div");
-            menu.className = "more-options-menu";
-            menu.id = menuId;
-            menu.hidden = true;
-            menu.setAttribute("aria-label", "Más opciones");
-
-            function appendAction(label, parent) {
-                var item = document.createElement("span");
-                item.className = "more-menu-item";
-                item.textContent = label;
-                item.setAttribute("aria-disabled", "true");
-                parent.appendChild(item);
+            function closeDropdowns() {
+                toolbar.querySelectorAll(".toolbar-dropdown-toggle").forEach(function (toggle) {
+                    toggle.setAttribute("aria-expanded", "false");
+                });
+                toolbar.querySelectorAll(".toolbar-dropdown-panel").forEach(function (panel) {
+                    panel.hidden = true;
+                });
             }
 
-            entries.forEach(function (entry, entryIndex) {
-                if (entry.type === "separator") {
-                    var separator = document.createElement("hr");
-                    separator.className = "more-menu-separator";
-                    separator.setAttribute("aria-hidden", "true");
-                    menu.appendChild(separator);
-                    return;
-                }
-
-                if (entry.type === "action") {
-                    appendAction(entry.label, menu);
-                    return;
-                }
-
-                var submenuId = menuId + "-submenu-" + entryIndex;
-                var submenu = document.createElement("div");
-                submenu.className = "more-menu-submenu";
-                var submenuToggle = document.createElement("button");
-                submenuToggle.className = "more-menu-submenu-toggle";
-                submenuToggle.type = "button";
-                submenuToggle.setAttribute("aria-expanded", "false");
-                submenuToggle.setAttribute("aria-controls", submenuId);
-                var submenuLabel = document.createElement("span");
-                submenuLabel.textContent = entry.label;
+            function addDropdown(label, items) {
+                dropdownIndex += 1;
+                var panelId = "toolbar-" + toolbarIndex + "-dropdown-" + dropdownIndex;
+                var wrapper = document.createElement("div");
+                wrapper.className = "toolbar-dropdown";
+                var toggle = document.createElement("button");
+                toggle.className = "toolbar-dropdown-toggle";
+                toggle.type = "button";
+                toggle.setAttribute("aria-controls", panelId);
+                toggle.setAttribute("aria-expanded", "false");
+                var toggleLabel = document.createElement("span");
+                toggleLabel.textContent = label;
                 var chevron = document.createElement("span");
+                chevron.className = "toolbar-chevron";
                 chevron.setAttribute("aria-hidden", "true");
                 chevron.textContent = "⌄";
-                submenuToggle.appendChild(submenuLabel);
-                submenuToggle.appendChild(chevron);
+                toggle.appendChild(toggleLabel);
+                toggle.appendChild(chevron);
 
-                var submenuItems = document.createElement("div");
-                submenuItems.className = "more-menu-submenu-items";
-                submenuItems.id = submenuId;
-                submenuItems.hidden = true;
-                entry.items.forEach(function (label) { appendAction(label, submenuItems); });
-                submenuToggle.addEventListener("click", function () {
-                    var expanded = submenuToggle.getAttribute("aria-expanded") !== "true";
-                    submenuToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-                    submenuItems.hidden = !expanded;
+                var panel = document.createElement("div");
+                panel.className = "toolbar-dropdown-panel";
+                panel.id = panelId;
+                panel.hidden = true;
+                panel.setAttribute("role", "group");
+                panel.setAttribute("aria-label", label);
+
+                items.forEach(function (entry) {
+                if (entry.type === "separator") {
+                    var separator = document.createElement("hr");
+                    separator.className = "toolbar-menu-separator";
+                    separator.setAttribute("aria-hidden", "true");
+                    panel.appendChild(separator);
+                    return;
+                }
+
+                if (entry.href) {
+                    var link = document.createElement("a");
+                    link.className = "toolbar-menu-link";
+                    link.href = entry.href;
+                    link.textContent = entry.label;
+                    panel.appendChild(link);
+                    return;
+                }
+
+                var item = document.createElement("span");
+                item.className = "toolbar-menu-item";
+                item.textContent = entry.label;
+                item.setAttribute("aria-disabled", "true");
+                panel.appendChild(item);
                 });
 
-                submenu.appendChild(submenuToggle);
-                submenu.appendChild(submenuItems);
-                menu.appendChild(submenu);
-            });
+                toggle.addEventListener("click", function () {
+                    var expanded = toggle.getAttribute("aria-expanded") !== "true";
+                    closeDropdowns();
+                    if (expanded) {
+                        toggle.setAttribute("aria-expanded", "true");
+                        panel.hidden = false;
+                    }
+                });
 
-            function setMenuOpen(open) {
-                menu.hidden = !open;
-                toggle.setAttribute("aria-expanded", open ? "true" : "false");
-                if (!open) {
-                    menu.querySelectorAll(".more-menu-submenu-toggle").forEach(function (submenuToggle) {
-                        submenuToggle.setAttribute("aria-expanded", "false");
-                    });
-                    menu.querySelectorAll(".more-menu-submenu-items").forEach(function (submenuItems) {
-                        submenuItems.hidden = true;
-                    });
-                }
+                wrapper.appendChild(toggle);
+                wrapper.appendChild(panel);
+                toolbar.appendChild(wrapper);
             }
 
-            toggle.addEventListener("click", function () {
-                setMenuOpen(menu.hidden);
+            addDropdown("Menú", menuItems);
+            ["Guardar", "Finalizar", "Cerrar"].forEach(function (label) {
+                var action = document.createElement("button");
+                action.className = "toolbar-action";
+                action.type = "button";
+                action.textContent = label;
+                action.disabled = true;
+                toolbar.appendChild(action);
+            });
+            dropdownItems.forEach(function (dropdown) {
+                addDropdown(dropdown.label, dropdown.items.map(function (itemLabel) {
+                    return { label: itemLabel };
+                }));
             });
             document.addEventListener("click", function (event) {
-                if (!breadcrumb.contains(event.target)) setMenuOpen(false);
+                if (!toolbar.contains(event.target)) closeDropdowns();
             });
             document.addEventListener("keydown", function (event) {
-                if (event.key === "Escape" && !menu.hidden) {
-                    setMenuOpen(false);
-                    toggle.focus();
+                if (event.key === "Escape") {
+                    var expandedToggle = toolbar.querySelector('.toolbar-dropdown-toggle[aria-expanded="true"]');
+                    if (expandedToggle) {
+                        closeDropdowns();
+                        expandedToggle.focus();
+                    }
                 }
             });
-
-            breadcrumb.appendChild(toggle);
-            breadcrumb.appendChild(menu);
         });
     }
 
@@ -463,7 +466,7 @@
         initHomeSearch();
         initDrawer();
         initExplorerCollapse();
-        initMoreOptions();
+        initPageToolbar();
         initLoginDemo();
         initPrintPage();
 

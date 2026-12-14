@@ -124,43 +124,53 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     color: var(--text);
     white-space: nowrap;
 }
-.breadcrumbs {
+.page-toolbar {
     position: relative;
     z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 9px;
+    gap: 2px;
     margin: 0 0 22px;
-    padding: 0;
-    color: var(--muted);
-    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--sidebar);
+    padding: 4px;
 }
-.breadcrumbs a { color: var(--muted); }
-.more-options-toggle {
-    display: inline-grid;
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    margin-left: auto;
+.toolbar-dropdown { position: relative; }
+.toolbar-dropdown-toggle, .toolbar-action {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
     border: 1px solid transparent;
     background: transparent;
-    color: var(--link);
+    padding: 8px 12px;
+    color: var(--text);
     cursor: pointer;
     font: inherit;
-    font-size: 24px;
-    line-height: 1;
+    font-size: 14px;
+    white-space: nowrap;
 }
-.more-options-toggle:hover, .more-options-toggle[aria-expanded="true"] {
+.toolbar-dropdown-toggle:hover, .toolbar-dropdown-toggle[aria-expanded="true"],
+.toolbar-action:not(:disabled):hover {
     border-color: var(--border);
-    background: var(--sidebar);
+    background: var(--surface-hover);
 }
-.more-options-menu {
+.toolbar-action:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 1;
+}
+.toolbar-chevron {
+    color: var(--muted);
+    transition: transform .15s ease;
+}
+.toolbar-dropdown-toggle[aria-expanded="true"] .toolbar-chevron { transform: rotate(180deg); }
+.toolbar-dropdown-panel {
     position: absolute;
     z-index: 30;
-    top: calc(100% + 6px);
-    right: 0;
+    top: 100%;
+    left: 0;
     display: flex;
     width: min(320px, calc(100vw - 32px));
     max-height: min(80vh, 640px);
@@ -172,7 +182,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     padding: 8px;
     color: var(--text);
 }
-.more-menu-item, .more-menu-submenu-toggle {
+.toolbar-menu-link, .toolbar-menu-item {
     display: flex;
     width: 100%;
     min-height: 38px;
@@ -186,16 +196,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     font-size: 14px;
     text-align: left;
 }
-.more-menu-item[aria-disabled="true"] { cursor: default; }
-.more-menu-submenu-toggle { cursor: pointer; }
-.more-menu-submenu-toggle:hover { background: var(--surface-hover); }
-.more-menu-submenu-toggle span { color: var(--muted); }
-.more-menu-submenu-items {
-    margin: 0 0 4px 12px;
-    border-left: 1px solid var(--border);
-    padding-left: 8px;
+.toolbar-menu-link {
+    color: var(--text);
+    text-decoration: none;
 }
-.more-menu-separator {
+.toolbar-menu-link:hover { background: var(--surface-hover); text-decoration: none; }
+.toolbar-menu-item { color: var(--muted); }
+.toolbar-menu-separator {
     height: 1px;
     flex: 0 0 1px;
     margin: 6px 4px;
@@ -659,7 +666,7 @@ strong, b, th { font-weight: 400; }
     .account-link { font-size: 12px; }
     .portal, .page { padding: 18px 16px 42px; }
     .site-shortcuts { gap: 4px 20px; padding: 12px 16px; }
-    .breadcrumbs { margin-bottom: 18px; }
+    .page-toolbar { margin-bottom: 18px; }
     .portal-hero { margin: 24px 0 44px; text-align: left; }
     .portal-hero h1, .portal-hero .intro { margin-left: 0; }
     .section-heading { align-items: flex-start; flex-direction: column; }
@@ -726,7 +733,7 @@ strong, b, th { font-weight: 400; }
 
 @media print {
     body { background: #fff; color: #000; }
-    .site-header, .site-shortcuts, .breadcrumbs, .sidebar, .toc, .mobile-toc, .site-footer, .drawer-backdrop { display: none !important; }
+    .site-header, .site-shortcuts, .page-toolbar, .sidebar, .toc, .mobile-toc, .site-footer, .drawer-backdrop { display: none !important; }
     .portal, .page { max-width: none; margin: 0; padding: 0; }
     .docs-grid, .docs-grid.no-toc { display: block; }
     .doc-article { max-width: none; }
