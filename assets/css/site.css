@@ -741,6 +741,7 @@ strong, b, th { font-weight: 400; }
     justify-content: space-between;
     gap: 16px;
     border-top: 1px solid var(--border);
+    background: var(--sidebar);
     padding: 18px 28px;
     color: var(--muted);
     font-size: 14px;
@@ -766,9 +767,10 @@ strong, b, th { font-weight: 400; }
     .mobile-toc { display: block; margin: 24px 0; }
     .mobile-toc h2 { margin: 0 0 8px; font-size: 17px; }
     .mobile-toc li { margin: 0; }
+    .mobile-toc nav > ul { margin: 0; padding: 0; list-style: none; }
     .mobile-toc a {
         display: block;
-        padding: 2px 14px;
+        padding: 2px 0 2px 19px;
         color: var(--link);
         font-size: 13px;
         line-height: 1.5;
